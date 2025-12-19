@@ -1,0 +1,41 @@
+<!--pages/container-query/container-query.wxml - 箱型查询-->
+<view class="page">
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索箱型代码或名称" bindinput="onSearchInput" value="{{searchKey}}" />
+  </view>
+
+  <view class="container-list">
+    <view class="container-item" wx:for="{{filteredContainers}}" wx:key="code" bindtap="showDetail" data-item="{{item}}">
+      <view class="container-header">
+        <text class="container-code">{{item.code}}</text>
+        <text class="container-name">{{item.name}}</text>
+      </view>
+      <view class="container-info">
+        <view class="info-row">
+          <text class="info-label">英文名：</text>
+          <text class="info-value">{{item.nameEn}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">外尺寸：</text>
+          <text class="info-value">{{item.outerSize}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">内尺寸：</text>
+          <text class="info-value">{{item.innerSize}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">容积：</text>
+          <text class="info-value">{{item.volume}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">载重：</text>
+          <text class="info-value">{{item.payload}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{filteredContainers.length === 0}}">
+    <text class="empty-text">未找到相关箱型</text>
+  </view>
+</view>

@@ -1,0 +1,100 @@
+<!--pages/add-lead/add-lead.wxml - 录入客户线索-->
+<view class="page">
+  <view class="form-card card">
+    <!-- 客户名称 -->
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>客户名称</text>
+      <input class="input" placeholder="请输入企业/公司名称" bindinput="onInput" data-field="customerName" value="{{form.customerName}}" />
+    </view>
+
+    <!-- 地址 -->
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>地址</text>
+      <input class="input" placeholder="请输入详细地址" bindinput="onInput" data-field="address" value="{{form.address}}" />
+    </view>
+
+    <!-- 负责人和企业角色在同一行 -->
+    <view class="form-row">
+      <!-- 负责人 -->
+      <view class="form-item-half">
+        <text class="label"><text class="required">*</text>负责人</text>
+        <input class="input" placeholder="姓名" bindinput="onInput" data-field="manager" value="{{form.manager}}" />
+      </view>
+
+      <!-- 企业角色 -->
+      <view class="form-item-half">
+        <text class="label"><text class="required">*</text>企业角色</text>
+        <picker class="picker" mode="selector" range="{{roleOptions}}" value="{{form.roleIndex}}" bindchange="onRoleChange">
+          <view class="picker-view">
+            <text class="{{form.roleIndex !== null ? '' : 'placeholder'}}">{{form.roleIndex !== null ? roleOptions[form.roleIndex] : '选择角色'}}</text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 电话 -->
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>电话</text>
+      <input class="input" type="number" maxlength="11" placeholder="请输入电话号码" bindinput="onInput" data-field="phone" value="{{form.phone}}" />
+    </view>
+
+    <!-- 物流需求 -->
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>物流需求</text>
+      <picker class="picker" mode="selector" range="{{logisticsOptions}}" value="{{form.logisticsIndex}}" bindchange="onLogisticsChange">
+        <view class="picker-view">
+          <text class="{{form.logisticsIndex !== null ? '' : 'placeholder'}}">{{form.logisticsIndex !== null ? logisticsOptions[form.logisticsIndex] : '请选择物流需求'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 外贸物流需求 -->
+    <view class="form-item" wx:if="{{form.logisticsType === '外贸' || form.logisticsType === '全部'}}">
+      <text class="label">外贸物流需求</text>
+      <view class="checkbox-group">
+        <label class="checkbox-item" wx:for="{{foreignTradeOptions}}" wx:key="value">
+          <checkbox value="{{item.value}}" checked="{{item.checked}}" bindtap="onForeignTradeCheck" data-value="{{item.value}}" />
+          <text>{{item.label}}</text>
+        </label>
+      </view>
+    </view>
+
+    <!-- 化工物流需求 -->
+    <view class="form-item" wx:if="{{form.logisticsType === '化工' || form.logisticsType === '全部'}}">
+      <text class="label">化工物流需求</text>
+      <view class="checkbox-group">
+        <label class="checkbox-item" wx:for="{{chemicalOptions}}" wx:key="value">
+          <checkbox value="{{item.value}}" checked="{{item.checked}}" bindtap="onChemicalCheck" data-value="{{item.value}}" />
+          <text>{{item.label}}</text>
+        </label>
+      </view>
+    </view>
+
+    <!-- 其他说明 -->
+    <view class="form-item">
+      <text class="label">其他说明</text>
+      <textarea class="textarea" placeholder="请输入其他说明" bindinput="onInput" data-field="remark" value="{{form.remark}}" maxlength="200"></textarea>
+    </view>
+
+    <!-- 与负责人的关系 -->
+    <view class="form-item">
+      <text class="label"><text class="required">*</text>与负责人的关系</text>
+      <input class="input" bindinput="onInput" data-field="relationship" value="{{form.relationship}}" />
+    </view>
+
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="button-section">
+    <button class="reset-btn" bindtap="resetForm">重置</button>
+    <button 
+      class="submit-btn {{canSubmit ? '' : 'disabled'}}" 
+      bindtap="submit"
+      disabled="{{!canSubmit}}"
+    >
+      {{submitting ? '提交中...' : '提交申请'}}
+    </button>
+  </view>
+</view>

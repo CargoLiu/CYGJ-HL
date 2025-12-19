@@ -1,0 +1,191 @@
+/* pages/statistics/statistics.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 20rpx;
+}
+
+/* 数据概览 */
+.overview-section {
+  display: flex;
+  gap: 16rpx;
+  margin: 24rpx 0;
+  padding: 0 20rpx;
+}
+
+.overview-card {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(16, 48, 79, 0.1);
+  min-height: 120rpx;
+}
+
+.overview-label {
+  font-size: 24rpx;
+  color: #666666;
+  text-align: center;
+  line-height: 1.2;
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overview-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #10304F;
+  line-height: 1.2;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overview-value.primary {
+  color: #F4BA46;
+}
+
+/* 排行榜区域 */
+.rank-section {
+  margin-bottom: 24rpx;
+  padding: 0 20rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+  padding: 0 8rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #10304F;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 28rpx;
+  background: #F4BA46;
+  border-radius: 3rpx;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #10304F;
+  background: rgba(244, 186, 70, 0.15);
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+}
+
+.rank-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(16, 48, 79, 0.08);
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 16rpx 0;
+}
+
+.rank-number {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.rank-number.rank-1 {
+  background: linear-gradient(135deg, #F4BA46, #E5A835);
+}
+
+.rank-number.rank-2 {
+  background: linear-gradient(135deg, #10304F, #1a4a6e);
+}
+
+.rank-number.rank-3 {
+  background: linear-gradient(135deg, #CD7F32, #8B4513);
+}
+
+.rank-number.rank-other {
+  background: #d9d9d9;
+  color: #666666;
+}
+
+.rank-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.company-name, .distributor-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #10304F;
+  max-width: 280rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.amount {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #F4BA46;
+}
+
+.percent {
+  font-size: 22rpx;
+  color: #10304F;
+  background: rgba(244, 186, 70, 0.15);
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+}
+
+/* 公共样式 */
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(16, 48, 79, 0.08);
+}

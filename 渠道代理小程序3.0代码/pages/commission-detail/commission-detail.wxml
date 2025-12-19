@@ -1,0 +1,209 @@
+<!--pages/commission-detail/commission-detail.wxml - 收益详情-->
+<view class="page">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'current' ? 'active' : ''}}" bindtap="switchTab" data-tab="current">
+      <text>预估本月收益</text>
+    </view>
+    <view class="tab-item {{activeTab === 'last' ? 'active' : ''}}" bindtap="switchTab" data-tab="last">
+      <text>上月收益</text>
+    </view>
+    <view class="tab-item {{activeTab === 'detail' ? 'active' : ''}}" bindtap="switchTab" data-tab="detail">
+      <text>收益详情</text>
+    </view>
+  </view>
+
+  <!-- 预估本月收益 -->
+  <view wx:if="{{activeTab === 'current'}}">
+    <view class="detail-card card">
+      <!-- 卡片标题 -->
+      <view class="card-title">
+        <text class="title-icon">💰</text>
+        <text class="title-text">预估本月收益</text>
+      </view>
+
+      <!-- 收益概览 -->
+      <view class="section">
+        <view class="section-title">收益概览</view>
+        <view class="info-group">
+          <view class="stats-grid">
+            <view class="stat-box">
+              <text class="stat-label">预估总收益</text>
+              <text class="stat-value text-primary">¥{{currentMonth.total || 0}}</text>
+            </view>
+          </view>
+          <view class="info-item">
+            <text class="info-label">已回款</text>
+            <text class="info-value text-success">¥{{currentMonth.paid || 0}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">待回款</text>
+            <text class="info-value text-warning">¥{{currentMonth.pending || 0}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 温馨提示 -->
+      <view class="tip-box">
+        <text class="tip-icon">ℹ️</text>
+        <text class="tip-text">根据当月订单实时计算，最终以实际回款为准</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上月收益 -->
+  <view wx:if="{{activeTab === 'last'}}">
+    <view class="detail-card card">
+      <!-- 卡片标题 -->
+      <view class="card-title">
+        <text class="title-icon">📊</text>
+        <text class="title-text">上月收益</text>
+      </view>
+
+      <!-- 收益信息 -->
+      <view class="section">
+        <view class="section-title">收益信息</view>
+        <view class="info-group">
+          <view class="stats-grid">
+            <view class="stat-box">
+              <text class="stat-label">上月总收益</text>
+              <text class="stat-value text-primary">¥{{lastMonth.total || 0}}</text>
+            </view>
+          </view>
+          <view class="info-item">
+            <text class="info-label">核算状态</text>
+            <text class="info-value">
+              <view class="tag tag-success">{{lastMonth.statusText}}</view>
+            </text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">预计发放日期</text>
+            <text class="info-value">{{lastMonth.payDate}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 温馨提示 -->
+      <view class="tip-box">
+        <text class="tip-icon">ℹ️</text>
+        <text class="tip-text">{{lastMonth.tip}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收益详情 -->
+  <view wx:if="{{activeTab === 'detail'}}">
+    <view class="detail-card card">
+      <!-- 卡片标题 -->
+      <view class="card-title">
+        <text class="title-icon">💵</text>
+        <text class="title-text">本月累计收益</text>
+      </view>
+
+      <!-- 总收益展示 -->
+      <view class="section">
+        <view class="info-group">
+          <view class="amount-box">
+            <text class="amount">¥{{detail.totalAmount || 0}}</text>
+          </view>
+          <view class="composition">
+            <view class="composition-item">
+              <text class="composition-label">居间费</text>
+              <text class="composition-value">¥{{detail.commission || 0}}</text>
+            </view>
+            <view class="composition-divider"></view>
+            <view class="composition-item">
+              <text class="composition-label">分销商提成</text>
+              <text class="composition-value">¥{{detail.distributorCommission || 0}}</text>
+            </view>
+            <view class="composition-divider"></view>
+            <view class="composition-item">
+              <text class="composition-label">奖金</text>
+              <text class="composition-value">¥{{detail.bonus || 0}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 子Tab切换 -->
+      <view class="section">
+        <view class="sub-tab-bar">
+          <view class="sub-tab-item {{detailTab === 'order' ? 'active' : ''}}" bindtap="switchDetailTab" data-tab="order">
+            按订单查看
+          </view>
+          <view class="sub-tab-item {{detailTab === 'customer' ? 'active' : ''}}" bindtap="switchDetailTab" data-tab="customer">
+            按客户查看
+          </view>
+          <view class="sub-tab-item {{detailTab === 'distributor' ? 'active' : ''}}" bindtap="switchDetailTab" data-tab="distributor">
+            按分销商查看
+          </view>
+        </view>
+      </view>
+
+      <!-- 按订单列表 -->
+      <view class="section" wx:if="{{detailTab === 'order'}}">
+        <view class="section-title">订单列表</view>
+        <view class="info-group">
+          <view class="order-item" wx:for="{{orderList}}" wx:key="id">
+            <view class="order-header">
+              <text class="order-id">{{item.orderId}}</text>
+              <view class="tag tag-{{item.paymentStatus}}">{{item.paymentStatusText}}</view>
+            </view>
+            <view class="order-info">
+              <view class="info-item-inline">
+                <text class="info-label-inline">客户</text>
+                <text class="info-value-inline">{{item.customerName}}</text>
+              </view>
+              <view class="info-item-inline">
+                <text class="info-label-inline">订单时间</text>
+                <text class="info-value-inline">{{item.orderTime}}</text>
+              </view>
+              <view class="info-item-inline">
+                <text class="info-label-inline">居间费</text>
+                <text class="info-value-inline text-primary">¥{{item.commission}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 按客户列表 -->
+      <view class="section" wx:if="{{detailTab === 'customer'}}">
+        <view class="section-title">客户列表</view>
+        <view class="info-group">
+          <view class="customer-item" wx:for="{{customerList}}" wx:key="id" bindtap="viewCustomerOrders" data-id="{{item.id}}">
+            <view class="customer-header">
+              <text class="customer-name">{{item.customerName}}</text>
+              <text class="order-count">{{item.orderCount}}笔订单</text>
+            </view>
+            <view class="customer-info">
+              <view class="info-item-inline">
+                <text class="info-label-inline">总收益</text>
+                <text class="info-value-inline text-primary">¥{{item.totalCommission}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 按分销商列表 -->
+      <view class="section" wx:if="{{detailTab === 'distributor'}}">
+        <view class="section-title">分销商列表</view>
+        <view class="info-group">
+          <view class="distributor-item" wx:for="{{distributorList}}" wx:key="id" bindtap="viewDistributorOrders" data-id="{{item.id}}">
+            <view class="distributor-header">
+              <text class="distributor-name">{{item.distributorName}}</text>
+              <text class="order-count">{{item.orderCount}}笔订单</text>
+            </view>
+            <view class="distributor-info">
+              <view class="info-item-inline">
+                <text class="info-label-inline">总提成</text>
+                <text class="info-value-inline text-primary">¥{{item.totalCommission}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

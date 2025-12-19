@@ -1,0 +1,87 @@
+<!--pages/customer-detail/customer-detail.wxml - 客户详情-->
+<view class="page">
+  <view class="detail-card card">
+    <!-- 标题 -->
+    <view class="card-title">
+      <text class="title-icon">🏢</text>
+      <text class="title-text">客户详情</text>
+    </view>
+
+    <!-- 客户概览 -->
+    <view class="section">
+      <view class="section-title">客户概览</view>
+      <view class="info-group">
+        <view class="company-name">{{customer.companyName}}</view>
+        <view class="stats-grid">
+          <view class="stat-item">
+            <text class="value">{{customer.orderCount}}</text>
+            <text class="label">累计订单</text>
+          </view>
+          <view class="stat-item">
+            <text class="value">¥{{customer.totalIncome}}</text>
+            <text class="label">累计收益</text>
+          </view>
+        </view>
+        <!-- 客户详细信息 -->
+        <view class="customer-details">
+          <view class="info-item">
+            <text class="info-label">地址</text>
+            <text class="info-value">{{customer.address}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">负责人</text>
+            <text class="info-value">{{customer.manager}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">企业角色</text>
+            <text class="info-value">{{customer.role}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">联系电话</text>
+            <text class="info-value">{{customer.phone}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="section">
+      <view class="section-title">基本信息</view>
+      <view class="info-group">
+        <view class="info-item">
+          <text class="info-label">引进日期</text>
+          <text class="info-value">{{customer.createDate}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">最近成交</text>
+          <text class="info-value">{{customer.lastOrderDate}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">居间费费率</text>
+          <text class="info-value text-primary">{{customer.commissionRate}}%</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">剩余有效期</text>
+          <text class="info-value">{{customer.validMonths}}个月</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单列表 -->
+    <view class="section">
+      <view class="section-title">客户订单列表</view>
+      <view class="info-group">
+        <view class="order-item" wx:for="{{orderList}}" wx:key="id">
+          <view class="order-header">
+            <text class="order-id">订单号：{{item.orderId}}</text>
+            <view class="tag tag-{{item.status}}">{{item.statusText}}</view>
+          </view>
+          <view class="order-info">
+            <text class="order-time">订单时间：{{item.orderTime}}</text>
+            <text class="order-commission">居间费：<text class="text-primary">¥{{item.commission}}</text></text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

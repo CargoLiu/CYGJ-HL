@@ -1,0 +1,90 @@
+{
+  "pages": [
+    "pages/welcome/welcome",
+    "pages/onboarding/onboarding",
+    "pages/login/login",
+    "pages/index/index",
+    "pages/customer/customer",
+    "pages/mine/mine",
+    "pages/messages/messages",
+    "pages/download-center/download-center",
+    "pages/settings/settings",
+    "pages/commission-detail/commission-detail",
+    "pages/promotion/promotion",
+    "pages/team/team",
+    "pages/bonus/bonus",
+    "pages/add-lead/add-lead",
+    "pages/statistics/statistics",
+    "pages/bonus-rule/bonus-rule",
+    "pages/customer-detail/customer-detail",
+    "pages/personal-info/personal-info",
+    "pages/bank-account/bank-account",
+    "pages/withdraw-record/withdraw-record",
+    "pages/lead-record/lead-record",
+    "pages/info-detail/info-detail",
+    "pages/trade-tools/trade-tools",
+    "pages/about/about",
+    "pages/join/join",
+    "pages/join-apply/join-apply",
+    "pages/lead-detail/lead-detail",
+    "pages/agreement/agreement",
+    "pages/privacy/privacy",
+    "pages/toolkit/toolkit",
+    "pages/profile/profile",
+    "pages/distributor-apply/distributor-apply",
+    "pages/query/query",
+    "pages/rights-detail/rights-detail",
+    "pages/faq/faq",
+    "pages/exchange-rate/exchange-rate",
+    "pages/hs-code/hs-code",
+    "pages/port-query/port-query",
+    "pages/airport-query/airport-query",
+    "pages/container-query/container-query",
+    "pages/distributor-detail/distributor-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "漕运通",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FFB620",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/query/query",
+        "text": "查询",
+        "iconPath": "images/tab/chaxun.png",
+        "selectedIconPath": "images/tab/chaxun-active.png"
+      },
+      {
+        "pagePath": "pages/statistics/statistics",
+        "text": "统计",
+        "iconPath": "images/tab/tongji.png",
+        "selectedIconPath": "images/tab/tongji1-2.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab/mine.png",
+        "selectedIconPath": "images/tab/mine-active.png"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true,
+  "sitemapLocation": "sitemap.json"
+}

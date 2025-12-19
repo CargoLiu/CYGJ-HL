@@ -1,0 +1,176 @@
+<!--pages/withdraw-record/withdraw-record.wxml - 收益申请-->
+<view class="page">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+      <text>收益提现</text>
+    </view>
+    <view class="tab-item {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+      <text>提现记录</text>
+    </view>
+  </view>
+
+  <!-- Tab内容 - 收益提现 -->
+  <view class="tab-content" wx:if="{{activeTab === 0}}">
+    <!-- 提现类型切换 -->
+    <view class="withdraw-type-bar">
+      <view class="type-item {{withdrawType === 'commission' ? 'active' : ''}}" bindtap="switchWithdrawType" data-type="commission">
+        <text class="type-name">居间费提现</text>
+        <text class="type-amount">¥{{commissionBalance}}</text>
+      </view>
+      <view class="type-item {{withdrawType === 'distributor' ? 'active' : ''}}" bindtap="switchWithdrawType" data-type="distributor">
+        <text class="type-name">分销提成提现</text>
+        <text class="type-amount">¥{{distributorBalance}}</text>
+      </view>
+    </view>
+
+    <!-- 已回款订单列表 -->
+    <view class="section-title">{{withdrawTypeTitle}}</view>
+    <view class="order-list">
+      <view class="order-item card" wx:for="{{paidOrders}}" wx:key="id">
+        <view class="order-header">
+          <view class="order-info">
+            <text class="company-name">{{item.companyName}}</text>
+            <text class="order-no">订单号：{{item.orderNo}}</text>
+          </view>
+          
+        </view>
+        
+        <view class="order-detail">
+          <view class="detail-row">
+            <text class="detail-label">回款时间</text>
+            <text class="detail-value">{{item.paidTime}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">可提现佣金</text>
+            <text class="detail-value highlight">￥{{item.commission}}</text>
+          </view>
+        </view>
+
+        <!-- 发票上传区域 - 仅居间费需要 -->
+        <view class="invoice-section" wx:if="{{item.type === 'commission'}}">
+          <text class="invoice-label"><text class="required-star">*</text>上传发票</text>
+          <view class="invoice-upload">
+            <view class="upload-list">
+              <view class="upload-item" wx:for="{{item.invoiceImages}}" wx:key="*this" wx:for-item="img">
+                <image src="{{img}}" mode="aspectFill" class="invoice-img" bindtap="previewImage" data-url="{{img}}" data-order-id="{{item.id}}"></image>
+                <view class="delete-btn" bindtap="deleteInvoice" data-order-id="{{item.id}}" data-index="{{index}}">
+                  <text>×</text>
+                </view>
+              </view>
+              <view class="upload-btn" wx:if="{{!item.invoiceImages || item.invoiceImages.length < 3}}" bindtap="chooseInvoice" data-order-id="{{item.id}}">
+                <text class="upload-icon">+</text>
+                <text class="upload-text">上传</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 提现按钮 -->
+        <button class="withdraw-btn" bindtap="submitWithdraw" data-order="{{item}}" disabled="{{item.type === 'commission' && (!item.invoiceImages || item.invoiceImages.length === 0)}}">
+          申请提现
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{paidOrders.length === 0}}">
+      <image src="/images/empty/no-order.png" class="empty-icon"></image>
+      <text class="empty-text">暂无可提现订单</text>
+    </view>
+  </view>
+
+  <!-- Tab内容 - 提现记录 -->
+  <view class="tab-content" wx:if="{{activeTab === 1}}">
+    <!-- 记录类型筛选 -->
+    <view class="record-type-bar">
+      <view class="record-type-item {{recordType === 'all' ? 'active' : ''}}" bindtap="switchRecordType" data-type="all">
+        全部
+      </view>
+      <view class="record-type-item {{recordType === 'commission' ? 'active' : ''}}" bindtap="switchRecordType" data-type="commission">
+        居间费
+      </view>
+      <view class="record-type-item {{recordType === 'distributor' ? 'active' : ''}}" bindtap="switchRecordType" data-type="distributor">
+        分销提成
+      </view>
+    </view>
+
+    <!-- 提现状态筛选 -->
+    <view class="status-filter-bar">
+      <view class="status-filter-item {{statusFilter === 'all' ? 'active' : ''}}" bindtap="switchStatusFilter" data-status="all">
+        全部状态
+      </view>
+      <view class="status-filter-item {{statusFilter === 'pending' ? 'active' : ''}}" bindtap="switchStatusFilter" data-status="pending">
+        审核中
+      </view>
+      <view class="status-filter-item {{statusFilter === 'approved' ? 'active' : ''}}" bindtap="switchStatusFilter" data-status="approved">
+        已打款
+      </view>
+      <view class="status-filter-item {{statusFilter === 'rejected' ? 'active' : ''}}" bindtap="switchStatusFilter" data-status="rejected">
+        已驳回
+      </view>
+    </view>
+
+    <!-- 统计信息 -->
+    <view class="stats-card card">
+      <view class="stats-item">
+        <text class="stats-value">￥{{totalAmount}}</text>
+        <text class="stats-label">累计提现</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-value">{{filteredRecordList.length}}</text>
+        <text class="stats-label">提现次数</text>
+      </view>
+    </view>
+
+    <!-- 提现记录列表 -->
+    <view class="record-list">
+      <view class="record-item card" wx:for="{{filteredRecordList}}" wx:key="id">
+        <view class="record-header">
+          <view class="record-main">
+            <text class="amount">￥{{item.amount}}</text>
+            <text class="order-ref">{{item.orderNo}}</text>
+          </view>
+          <view class="record-type-tag type-{{item.type}}">{{item.typeName}}</view>
+          <view class="status-tag status-{{item.status}}">{{item.statusText}}</view>
+        </view>
+        
+        <!-- 发票图片 - 仅居间费显示 -->
+        <view class="invoice-preview" wx:if="{{item.type === 'commission' && item.invoiceImages && item.invoiceImages.length > 0}}">
+          <text class="preview-label">发票凭证</text>
+          <view class="preview-list">
+            <image wx:for="{{item.invoiceImages}}" wx:key="*this" wx:for-item="img" 
+                   src="{{img}}" mode="aspectFill" class="preview-img" 
+                   bindtap="previewRecordImage" data-url="{{img}}" data-images="{{item.invoiceImages}}"></image>
+          </view>
+        </view>
+
+        <view class="record-info">
+          <view class="info-row">
+            <text class="info-label">申请时间</text>
+            <text class="info-value">{{item.applyTime}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.auditTime}}">
+            <text class="info-label">审核时间</text>
+            <text class="info-value">{{item.auditTime}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.completeTime}}">
+            <text class="info-label">完成时间</text>
+            <text class="info-value">{{item.completeTime}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.remark}}">
+            <text class="info-label">备注</text>
+            <text class="info-value">{{item.remark}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredRecordList.length === 0}}">
+      <image src="/images/empty/no-record.png" class="empty-icon"></image>
+      <text class="empty-text">暂无提现记录</text>
+    </view>
+  </view>
+</view>

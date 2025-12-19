@@ -1,0 +1,33 @@
+<!--pages/hs-code/hs-code.wxml - 海关编码查询-->
+<view class="page">
+  <view class="search-box">
+    <input class="search-input" placeholder="输入商品名称或HS编码" bindinput="onSearchInput" bindconfirm="onSearch" value="{{searchKey}}" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="hot-search" wx:if="{{!searchKey}}">
+    <text class="hot-title">热门搜索</text>
+    <view class="hot-tags">
+      <text class="hot-tag" wx:for="{{hotKeywords}}" wx:key="*this" bindtap="onHotSearch" data-key="{{item}}">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="result-list" wx:if="{{results.length > 0}}">
+    <view class="result-item" wx:for="{{results}}" wx:key="code" bindtap="showDetail" data-item="{{item}}">
+      <view class="hs-code">{{item.code}}</view>
+      <view class="hs-name">{{item.name}}</view>
+      <view class="hs-info">
+        <text class="info-label">税率：</text>
+        <text class="info-value">{{item.taxRate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{searched && results.length === 0}}">
+    <text class="empty-text">未找到相关编码</text>
+  </view>
+
+  <view class="tips">
+    <text class="tips-text">* HS编码数据仅供参考，请以海关官方数据为准</text>
+  </view>
+</view>

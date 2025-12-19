@@ -1,0 +1,9 @@
+<!--pages/bonus/bonus.wxml - 合作协议页面-->
+<view class="agreement-page">
+  <scroll-view class="agreement-scroll" scroll-y style="height: 100vh;">
+    <image src="/images/xieyi/渠道合伙人分销合作协议2025版_00.png" mode="widthFix" style="width:100%;display:block;"></image>
+    <image src="/images/xieyi/渠道合伙人分销合作协议2025版_01.png" mode="widthFix" style="width:100%;display:block;"></image>
+    <image src="/images/xieyi/渠道合伙人分销合作协议2025版_02.png" mode="widthFix" style="width:100%;display:block;"></image>
+    <image src="/images/xieyi/渠道合伙人分销合作协议2025版_03.png" mode="widthFix" style="width:100%;display:block;"></image>
+  </scroll-view>
+</view>

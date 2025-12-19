@@ -1,0 +1,207 @@
+/* pages/add-lead/add-lead.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.form-card {
+  padding: 32rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+/* 同一行布局 */
+.form-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.form-item-half {
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-right: 4rpx;
+}
+
+.input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 16rpx;
+  background-color: #f7f8fa;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  line-height: 88rpx;
+}
+
+.input::placeholder {
+  font-size: 26rpx;
+  color: #bfbfbf;
+}
+
+.input:focus {
+  background-color: #ffffff;
+  border-color: #1890ff;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: 20rpx;
+  background-color: #f7f8fa;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.textarea:focus {
+  background-color: #ffffff;
+  border-color: #1890ff;
+}
+
+/* 选择器样式 */
+.picker {
+  width: 100%;
+}
+
+.picker-view {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 16rpx;
+  background-color: #f7f8fa;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.picker-view text:first-child {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-view .placeholder {
+  color: #bfbfbf;
+}
+
+.picker-view .arrow {
+  font-size: 36rpx;
+  color: #999999;
+  transform: rotate(90deg);
+}
+
+/* 复选框组 */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 16rpx 0;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx;
+  background-color: #f7f8fa;
+  border-radius: 8rpx;
+  transition: all 0.3s ease;
+}
+
+.checkbox-item checkbox {
+  margin: 0;
+}
+
+.checkbox-item text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 操作按钮区 */
+.button-section {
+  display: flex;
+  gap: 24rpx;
+  padding: 32rpx 20rpx;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.reset-btn {
+  flex: 1;
+  height: 96rpx;
+  background: #ffffff;
+  border: 2rpx solid #d9d9d9;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #666666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+}
+
+.reset-btn::after {
+  border: none;
+}
+
+.submit-btn {
+  flex: 2;
+  height: 96rpx;
+  background: #FFB71B;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(255, 183, 27, 0.3);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn.disabled {
+  background: #d9d9d9;
+  box-shadow: none;
+  color: #999999;
+}
+
+.submit-btn:not(.disabled):active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(255, 183, 27, 0.4);
+}

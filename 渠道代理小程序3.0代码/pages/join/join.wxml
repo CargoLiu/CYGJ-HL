@@ -1,0 +1,33 @@
+<!--pages/join/join.wxml - 我要加盟-->
+<view class="page">
+  <view class="banner-card">
+    <image src="/images/join-banner.jpg" class="banner" mode="aspectFill"></image>
+  </view>
+  <view class="advantage-card card">
+    <text class="card-title">加盟优势</text>
+    <view class="advantage-list">
+      <view class="advantage-item">
+        <text class="icon">✓</text>
+        <text>行业领先的佣金比例</text>
+      </view>
+      <view class="advantage-item">
+        <text class="icon">✓</text>
+        <text>专业的培训支持体系</text>
+      </view>
+      <view class="advantage-item">
+        <text class="icon">✓</text>
+        <text>完善的客户管理系统</text>
+      </view>
+      <view class="advantage-item">
+        <text class="icon">✓</text>
+        <text>丰厚的奖金激励政策</text>
+      </view>
+    </view>
+  </view>
+  <view class="contact-card card">
+    <text class="card-title">联系我们</text>
+    <text class="contact-text">咨询电话：400-888-6688</text>
+    <text class="contact-text">微信客服：caoyuntong666</text>
+    <button class="btn-primary mt-20" open-type="contact">立即咨询</button>
+  </view>
+</view>

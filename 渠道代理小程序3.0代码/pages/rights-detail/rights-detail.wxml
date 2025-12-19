@@ -1,0 +1,127 @@
+<!--pages/rights-detail/rights-detail.wxml - 权益详情页-->
+<view class="rights-detail-page">
+  <!-- 居间费规则 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">居间费比例规则</text>
+    </view>
+    <view class="section-content">
+      <view class="rule-item">
+        <view class="rule-label">基础比例</view>
+        <view class="rule-value highlight">12%</view>
+        <view class="rule-desc">适用于所有业务订单的基础居间费</view>
+      </view>
+      <view class="divider"></view>
+      <view class="rule-item">
+        <view class="rule-label">分销商加成</view>
+        <view class="rule-value highlight">25%</view>
+        <view class="rule-desc">分销商回款后直接提取分销商的居间费所得</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 回报规则 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">回报规则</text>
+    </view>
+    <view class="section-content">
+      <view class="period-card">
+        <view class="period-title">累计3年回报周期</view>
+        <view class="period-desc">您推荐的新客户，在加入后的3年内产生的所有订单，您都可以获得相应的居间费收益。</view>
+      </view>
+      <view class="extend-note">
+        <text class="extend-text">如您每次新促成2家客户（新客户的利润需每年在RMB10万以上），可以选任意1家客户延长3年的居间费。</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收益示例 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">收益示例</text>
+    </view>
+    <view class="section-content">
+      <view class="example-box">
+        <view class="example-text">假设您推荐的客户在1个月内累计产生100万元订单金额</view>
+        <view class="example-text">您推荐的分销商在1个月内产生100万元订单金额</view>
+        <view class="example-calc">
+          <text class="calc-label">基础收益：</text>
+          <text class="calc-value">100万 × 12% = 12万元</text>
+        </view>
+        <view class="example-calc">
+          <text class="calc-label">分销商加成：</text>
+          <text class="calc-value">100万 × 12% × 25% = 3万元</text>
+        </view>
+        <view class="example-calc">
+          <text class="calc-label">总收益：</text>
+          <text class="calc-value">120000 + 30000 = 15万元</text>
+        </view>
+      </view>
+      <view class="benefit-list">
+        <view class="benefit-item">
+          <view class="benefit-icon">✓</view>
+          <text class="benefit-text">持续性收益：客户续约、追加订单均可获得收益</text>
+        </view>
+        <view class="benefit-item">
+          <view class="benefit-icon">✓</view>
+          <text class="benefit-text">无上限回报：订单量越多，您的收益越高</text>
+        </view>
+        <view class="benefit-item">
+          <view class="benefit-icon">✓</view>
+          <text class="benefit-text">自动结算：系统自动追踪并结算相关收益</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 业务赋能权益 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">业务赋能权益</text>
+    </view>
+    <view class="section-content">
+      <view class="empowerment-grid">
+        <view class="empowerment-item">
+          <view class="emp-icon">📚</view>
+          <view class="emp-title">专业培训</view>
+          <view class="emp-desc">定期业务培训与行业资讯分享</view>
+        </view>
+        <view class="empowerment-item">
+          <view class="emp-icon">🎁</view>
+          <view class="emp-title">营销物料</view>
+          <view class="emp-desc">提供专业营销素材与推广工具</view>
+        </view>
+        <view class="empowerment-item">
+          <view class="emp-icon">👥</view>
+          <view class="emp-title">专属客服</view>
+          <view class="emp-desc">一对一业务支持与客户服务</view>
+        </view>
+        <view class="empowerment-item">
+          <view class="emp-icon">📊</view>
+          <view class="emp-title">数据分析</view>
+          <view class="emp-desc">业绩追踪与数据分析工具</view>
+        </view>
+        <view class="empowerment-item">
+          <view class="emp-icon">🏆</view>
+          <view class="emp-title">奖励计划</view>
+          <view class="emp-desc">优秀合伙人专属激励与奖金</view>
+        </view>
+        <view class="empowerment-item">
+          <view class="emp-icon">🤝</view>
+          <view class="emp-title">资源对接</view>
+          <view class="emp-desc">优质客户资源与合作机会</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系支持 -->
+  <view class="contact-section">
+    <view class="contact-card">
+      <text class="contact-title">需要更多帮助？</text>
+      <text class="contact-desc">如有任何疑问，欢迎联系我们的客服团队</text>
+      <button class="contact-btn" bindtap="contactService">联系客服</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "查询中心",
+  "navigationBarBackgroundColor": "#FFB71B",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f5f5"
+}

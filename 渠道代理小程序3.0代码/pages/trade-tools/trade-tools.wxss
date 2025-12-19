@@ -1,0 +1,90 @@
+/* pages/trade-tools/trade-tools.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx;
+}
+
+.tools-container {
+  width: 100%;
+}
+
+.section-title {
+  padding: 20rpx 0;
+}
+
+.title-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.title-text::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 28rpx;
+  background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%);
+  border-radius: 3rpx;
+}
+
+.tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.tool-item {
+  padding: 28rpx;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.tool-item:active {
+  background: #f9f9f9;
+}
+
+.tool-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.icon-emoji {
+  font-size: 40rpx;
+}
+
+.tool-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.tool-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.tool-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.tool-arrow {
+  font-size: 32rpx;
+  color: #999999;
+  margin-left: 20rpx;
+}

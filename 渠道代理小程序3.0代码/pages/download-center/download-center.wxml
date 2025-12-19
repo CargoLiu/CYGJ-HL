@@ -1,0 +1,89 @@
+<!--pages/download-center/download-center.wxml - 资料下载中心-->
+<view class="download-center-page">
+  <!-- 资料下载列表 -->
+  <view class="download-list">
+    <!-- 公司资料 -->
+    <view class="download-item" bindtap="downloadFile" data-type="company">
+      <view class="download-left">
+        <view class="download-icon download-icon-company">
+          <image class="icon-image" src="/images/info/company-info.png" mode="aspectFit"></image>
+        </view>
+        <view class="download-info">
+          <text class="download-title">公司资料</text>
+          <text class="download-desc">漕邦国际物流企业介绍及资质材料</text>
+          <text class="download-size">约 5.2 MB</text>
+        </view>
+      </view>
+      <view class="download-btn">
+        <text class="download-text">下载</text>
+        <text class="download-arrow">↓</text>
+      </view>
+    </view>
+
+    <!-- 物流渠道手册 -->
+    <view class="download-item" bindtap="downloadFile" data-type="logistics">
+      <view class="download-left">
+        <view class="download-icon download-icon-logistics">
+          <image class="icon-image" src="/images/info/shiyongshouce.png" mode="aspectFit"></image>
+        </view>
+        <view class="download-info">
+          <text class="download-title">物流渠道手册</text>
+          <text class="download-desc">各类物流渠道介绍及操作指南</text>
+          <text class="download-size">约 8.5 MB</text>
+        </view>
+      </view>
+      <view class="download-btn">
+        <text class="download-text">下载</text>
+        <text class="download-arrow">↓</text>
+      </view>
+    </view>
+
+    <!-- 外贸合规指南 -->
+    <view class="download-item" bindtap="downloadFile" data-type="compliance">
+      <view class="download-left">
+        <view class="download-icon download-icon-compliance">
+          <image class="icon-image" src="/images/info/hegui.png" mode="aspectFit"></image>
+        </view>
+        <view class="download-info">
+          <text class="download-title">外贸合规指南</text>
+          <text class="download-desc">外贸业务合规要求及注意事项</text>
+          <text class="download-size">约 3.8 MB</text>
+        </view>
+      </view>
+      <view class="download-btn">
+        <text class="download-text">下载</text>
+        <text class="download-arrow">↓</text>
+      </view>
+    </view>
+
+    <!-- 线上培训视频 -->
+    <view class="download-item" bindtap="downloadFile" data-type="video">
+      <view class="download-left">
+        <view class="download-icon download-icon-video">
+          <image class="icon-image" src="/images/info/video.png" mode="aspectFit"></image>
+        </view>
+        <view class="download-info">
+          <text class="download-title">线上培训视频</text>
+          <text class="download-desc">业务培训视频及操作演示教程</text>
+          <text class="download-size">约 125 MB</text>
+        </view>
+      </view>
+      <view class="download-btn">
+        <text class="download-text">下载</text>
+        <text class="download-arrow">↓</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="bottom-tips">
+    <view class="tips-card">
+      <view class="tips-content">
+        <text class="tips-title">温馨提示</text>
+        <text class="tips-text">• 下载的资料仅供业务开展使用</text>
+        <text class="tips-text">• 请勿将资料用于其他商业用途</text>
+        <text class="tips-text">• 如有疑问请联系客服</text>
+      </view>
+    </view>
+  </view>
+</view>

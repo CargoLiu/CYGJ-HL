@@ -1,0 +1,95 @@
+<!--pages/team/team.wxml - 我的团队-->
+<view class="page">
+  <view class="detail-card card">
+    <!-- 标题 -->
+    <view class="card-title">
+      <text class="title-icon">👥</text>
+      <text class="title-text">我的团队</text>
+    </view>
+
+    <!-- 团队概览 -->
+    <view class="section">
+      <view class="section-title">团队概览</view>
+      <view class="info-group">
+        <view class="stats-grid">
+          <view class="stat-item">
+            <text class="value">{{teamStats.totalMembers || 0}}</text>
+            <text class="label">团队人数</text>
+          </view>
+          <view class="stat-item">
+            <text class="value">¥{{teamStats.totalRevenue || 0}}</text>
+            <text class="label">累计收益</text>
+          </view>
+          <view class="stat-item">
+            <text class="value">¥{{teamStats.monthlyRevenue || 0}}</text>
+            <text class="label">本月收益</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 团队人员列表 -->
+    <view class="section">
+      <view class="section-title">团队人员</view>
+      <view class="info-group">
+        <view class="member-item" wx:for="{{memberList}}" wx:key="id" bindtap="editMemberInfo" data-id="{{item.id}}">
+          <view class="member-header">
+            <image src="{{item.avatar}}" class="avatar"></image>
+            <view class="member-info">
+              <text class="name">{{item.name}}</text>
+              <text class="role">{{item.role}}</text>
+            </view>
+            <view class="member-arrow">></view>
+          </view>
+          <view class="member-data">
+            <view class="info-item">
+              <text class="info-label">加入时间</text>
+              <text class="info-value">{{item.joinTime}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">月度业绩</text>
+              <text class="info-value">¥{{item.monthlyPerformance}}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">累计收益</text>
+              <text class="info-value text-primary">¥{{item.totalRevenue}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 分页控制 -->
+        <view class="pagination" wx:if="{{totalPages > 1}}">
+          <button class="pagination-btn {{currentPage === 1 ? 'disabled' : ''}}" bindtap="prevPage" disabled="{{currentPage === 1}}">
+            <text class="pagination-icon">‹</text>
+            <text>上一页</text>
+          </button>
+          <view class="pagination-info">
+            <text>{{currentPage}}/{{totalPages}}</text>
+          </view>
+          <button class="pagination-btn {{currentPage === totalPages ? 'disabled' : ''}}" bindtap="nextPage" disabled="{{currentPage === totalPages}}">
+            <text>下一页</text>
+            <text class="pagination-icon">›</text>
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 我的推广码 -->
+    <view class="section">
+      <view class="section-title">我的推广码</view>
+      <view class="info-group qrcode-container">
+        <view class="qrcode-header">
+          <text class="qrcode-title">推广小程序码</text>
+          <text class="invite-code">邀请码：{{inviteCode}}</text>
+        </view>
+        <view class="qrcode-box">
+          <image src="{{qrcodeUrl}}" class="qrcode" mode="aspectFit"></image>
+        </view>
+        <button class="btn-share" open-type="share">
+          <text class="btn-icon">📤</text>
+          <text>分享推广码</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

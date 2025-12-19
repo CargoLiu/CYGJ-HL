@@ -1,0 +1,602 @@
+/* pages/withdraw-record/withdraw-record.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* Tab切换 */
+.tab-bar {
+  display: flex;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 32rpx;
+  font-size: 28rpx;
+  color: #666666;
+  border-bottom: 3rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  color: #FFB620;
+  font-weight: bold;
+  border-bottom-color: #FFB620;
+}
+
+/* Tab内容 */
+.tab-content {
+  padding: 20rpx;
+}
+
+/* 提现类型选择 */
+.withdraw-type-bar {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.type-item {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+  border: 2rpx solid transparent;
+}
+
+.type-item.active {
+  border-color: #FFB620;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFFBF0 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 183, 27, 0.2);
+}
+
+.type-name {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.type-item.active .type-name {
+  color: #FF9900;
+  font-weight: 600;
+}
+
+.type-amount {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.type-item.active .type-amount {
+  color: #FF9900;
+  font-size: 32rpx;
+}
+
+/* 记录类型筛选 */
+.record-type-bar {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  gap: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.record-type-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 12rpx;
+  font-size: 26rpx;
+  color: #666666;
+  border-radius: 8rpx;
+  transition: all 0.3s;
+}
+
+.record-type-item.active {
+  background: linear-gradient(135deg, #FFB71B 0%, #FF9900 100%);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 提现状态筛选 */
+.status-filter-bar {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  gap: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.status-filter-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 12rpx;
+  font-size: 26rpx;
+  color: #666666;
+  border-radius: 8rpx;
+  transition: all 0.3s;
+}
+
+.status-filter-item.active {
+  background: #e6f7ff;
+  color: #1890ff;
+  font-weight: 600;
+}
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 可提现金额卡片 */
+.balance-card {
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, #FFB71B 0%, #FF9900 100%);
+  box-shadow: 0 8rpx 24rpx rgba(255, 183, 27, 0.3);
+}
+
+.balance-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.balance-label {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.balance-value {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.balance-tip {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 16rpx;
+  padding: 12rpx 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+}
+
+.tip-icon {
+  font-size: 24rpx;
+}
+
+.tip-text {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* 必填红星 */
+.required-star {
+  color: #ff4d4f;
+  margin-right: 4rpx;
+}
+
+/* 区域标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  padding-left: 20rpx;
+  margin-bottom: 16rpx;
+  position: relative;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 28rpx;
+  background: #FFB620;
+  border-radius: 3rpx;
+}
+
+/* 订单列表 */
+.order-list {
+  margin-bottom: 20rpx;
+}
+
+.order-item {
+  margin-bottom: 20rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.order-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.company-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.order-amount {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.order-detail {
+  margin-bottom: 20rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.detail-value.highlight {
+  color: #FFB620;
+  font-weight: bold;
+  font-size: 28rpx;
+}
+
+/* 发票上传区域 */
+.invoice-section {
+  margin-bottom: 24rpx;
+}
+
+.invoice-label {
+  display: block;
+  font-size: 26rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.invoice-upload {
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.upload-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.upload-item {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.invoice-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #ff4d4f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 32rpx;
+  line-height: 1;
+  box-shadow: 0 2rpx 8rpx rgba(255, 77, 79, 0.3);
+}
+
+.upload-btn {
+  width: 160rpx;
+  height: 160rpx;
+  background: #ffffff;
+  border: 2rpx dashed #d9d9d9;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.upload-icon {
+  font-size: 48rpx;
+  color: #999999;
+}
+
+.upload-text {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 无需发票提示 */
+.no-invoice-tip {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  background: #e6f7ff;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #1890ff;
+  margin-bottom: 24rpx;
+}
+
+.no-invoice-tip .tip-icon {
+  font-size: 28rpx;
+  color: #1890ff;
+}
+
+.no-invoice-tip .tip-content {
+  flex: 1;
+  font-size: 24rpx;
+  color: #0050b3;
+  line-height: 1.5;
+}
+
+
+/* 提现按钮 */
+.withdraw-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #FFB71B 0%, #FF9900 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(255, 183, 27, 0.3);
+}
+
+.withdraw-btn::after {
+  border: none;
+}
+
+.withdraw-btn[disabled] {
+  background: #d9d9d9;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* 统计卡片 */
+.stats-card {
+  display: flex;
+  justify-content: space-around;
+  padding: 32rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.stats-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FFB620;
+}
+
+.stats-label {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.stats-divider {
+  width: 1rpx;
+  background-color: #eeeeee;
+}
+
+/* 记录列表 */
+.record-list {
+  margin-bottom: 20rpx;
+}
+
+.record-item {
+  margin-bottom: 20rpx;
+  padding: 32rpx;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.record-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.order-ref {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.amount {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* 状态标签 */
+.status-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: #fff7e6;
+  color: #faad14;
+}
+
+.status-approved {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.status-rejected {
+  background-color: #fff1f0;
+  color: #ff4d4f;
+}
+
+/* 记录类型标签 */
+.record-type-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.type-commission {
+  background-color: #e6f7ff;
+  color: #1890ff;
+  border: 1rpx solid #91d5ff;
+}
+
+.type-distributor {
+  background-color: #f0f5ff;
+  color: #597ef7;
+  border: 1rpx solid #adc6ff;
+}
+
+.type-bonus {
+  background-color: #fff7e6;
+  color: #fa8c16;
+  border: 1rpx solid #ffd591;
+}
+
+/* 发票预览 */
+.invoice-preview {
+  margin-bottom: 20rpx;
+}
+
+.preview-label {
+  display: block;
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+}
+
+.preview-list {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.preview-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #eeeeee;
+}
+
+/* 记录信息 */
+.record-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999999;
+  flex-shrink: 0;
+  width: 140rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333333;
+  text-align: right;
+  flex: 1;
+  word-break: break-all;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}

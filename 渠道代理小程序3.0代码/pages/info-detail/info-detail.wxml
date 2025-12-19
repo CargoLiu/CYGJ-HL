@@ -1,0 +1,8 @@
+<!--pages/info-detail/info-detail.wxml - 信息详情页-->
+<scroll-view class="page" scroll-y="true">
+  <view class="images-container">
+    <view class="image-item" wx:for="{{images}}" wx:key="index" bindtap="previewImage" data-index="{{index}}">
+      <image src="{{item.url}}" class="detail-image" mode="widthFix"></image>
+    </view>
+  </view>
+</scroll-view>

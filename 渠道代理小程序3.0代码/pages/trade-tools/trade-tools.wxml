@@ -1,0 +1,70 @@
+<!--pages/trade-tools/trade-tools.wxml - 外贸工具-->
+<view class="page">
+  <view class="tools-container">
+    <view class="section-title">
+      <text class="title-text">常用工具</text>
+    </view>
+    
+    <view class="tools-list">
+      <!-- 汇率查询 -->
+      <view class="tool-item card" bindtap="goToExchangeRate">
+        <view class="tool-icon">
+          <text class="icon-emoji">💱</text>
+        </view>
+        <view class="tool-info">
+          <text class="tool-name">汇率查询</text>
+          <text class="tool-desc">实时汇率查询</text>
+        </view>
+        <view class="tool-arrow">></view>
+      </view>
+
+      <!-- 海关编码查询 -->
+      <view class="tool-item card" bindtap="goToHSCode">
+        <view class="tool-icon">
+          <text class="icon-emoji">🔍</text>
+        </view>
+        <view class="tool-info">
+          <text class="tool-name">海关编码查询</text>
+          <text class="tool-desc">HS CODE查询</text>
+        </view>
+        <view class="tool-arrow">></view>
+      </view>
+
+      <!-- 世界港口查询 -->
+      <view class="tool-item card" bindtap="goToPort">
+        <view class="tool-icon">
+          <text class="icon-emoji">⚓</text>
+        </view>
+        <view class="tool-info">
+          <text class="tool-name">世界港口查询</text>
+          <text class="tool-desc">全球港口信息</text>
+        </view>
+        <view class="tool-arrow">></view>
+      </view>
+
+      <!-- 世界机场查询 -->
+      <view class="tool-item card" bindtap="goToAirport">
+        <view class="tool-icon">
+          <text class="icon-emoji">✈️</text>
+        </view>
+        <view class="tool-info">
+          <text class="tool-name">世界机场查询</text>
+          <text class="tool-desc">全球机场信息</text>
+        </view>
+        <view class="tool-arrow">></view>
+      </view>
+
+      <!-- 箱型查询 -->
+      <view class="tool-item card" bindtap="goToContainer">
+        <view class="tool-icon">
+          <text class="icon-emoji">📦</text>
+        </view>
+        <view class="tool-info">
+          <text class="tool-name">箱型查询</text>
+          <text class="tool-desc">集装箱规格查询</text>
+        </view>
+        <view class="tool-arrow">></view>
+      </view>
+    </view>
+  </view>
+</view>

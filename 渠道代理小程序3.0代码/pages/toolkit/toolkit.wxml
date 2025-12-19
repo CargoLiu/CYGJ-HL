@@ -1,0 +1,64 @@
+<!--pages/toolkit/toolkit.wxml - 工具包页面-->
+<view class="toolkit-page">
+  <view class="toolkit-container">
+    <!-- 功能卡片 -->
+    <view class="toolkit-card">
+      <!-- 分销模式 -->
+      <view class="toolkit-item" bindtap="goToDistributionMode">
+        <view class="item-icon-box">
+          <image class="item-icon" src="/images/icons/zhongtumoshi.png" mode="aspectFit"></image>
+        </view>
+        <view class="item-content">
+          <text class="item-title">分销模式</text>
+          <text class="item-desc">了解我们的分销合作模式</text>
+        </view>
+        <text class="item-arrow">›</text>
+      </view>
+
+      <!-- 分隔线 -->
+      <view class="item-divider"></view>
+
+      <!-- 关于漕邦 -->
+      <view class="toolkit-item" bindtap="goToAboutCaobang">
+        <view class="item-icon-box">
+          <image class="item-icon" src="/images/icons/guanyu.png" mode="aspectFit"></image>
+        </view>
+        <view class="item-content">
+          <text class="item-title">关于漕邦</text>
+          <text class="item-desc">了解漕邦国际物流</text>
+        </view>
+        <text class="item-arrow">›</text>
+      </view>
+
+      <!-- 分隔线 -->
+      <view class="item-divider"></view>
+
+      <!-- 业务介绍 -->
+      <view class="toolkit-item" bindtap="goToBusinessIntro">
+        <view class="item-icon-box">
+          <image class="item-icon" src="/images/icons/jieshao.png" mode="aspectFit"></image>
+        </view>
+        <view class="item-content">
+          <text class="item-title">业务介绍</text>
+          <text class="item-desc">查看我们的主要业务</text>
+        </view>
+        <text class="item-arrow">›</text>
+      </view>
+
+      <!-- 分隔线 -->
+      <view class="item-divider"></view>
+
+      <!-- 外贸工具 -->
+      <view class="toolkit-item" bindtap="goToTradeTools">
+        <view class="item-icon-box">
+          <image class="item-icon" src="/images/icons/gongju.png" mode="aspectFit"></image>
+        </view>
+        <view class="item-content">
+          <text class="item-title">外贸工具</text>
+          <text class="item-desc">实用的外贸辅助工具</text>
+        </view>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

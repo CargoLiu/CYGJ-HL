@@ -1,0 +1,32 @@
+<!--pages/exchange-rate/exchange-rate.wxml - 汇率查询-->
+<view class="page">
+  <view class="date-info">
+    <text class="date-label">查询日期：</text>
+    <text class="date-value">{{currentDate}}</text>
+  </view>
+  
+  <view class="search-box">
+    <input class="search-input" placeholder="搜索货币名称或代码" bindinput="onSearchInput" value="{{searchKey}}" />
+  </view>
+
+  <view class="rate-list">
+    <view class="rate-header">
+      <text class="col-currency">货币</text>
+      <text class="col-code">代码</text>
+      <text class="col-rate">汇率(兑人民币)</text>
+    </view>
+    <view class="rate-item" wx:for="{{filteredRates}}" wx:key="code">
+      <text class="col-currency">{{item.name}}</text>
+      <text class="col-code">{{item.code}}</text>
+      <text class="col-rate">{{item.rate}}</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="tips">
+    <text class="tips-text">* 汇率数据来源于网络，仅供参考</text>
+  </view>
+</view>

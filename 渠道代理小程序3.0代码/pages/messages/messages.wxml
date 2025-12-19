@@ -1,0 +1,59 @@
+<!--pages/messages/messages.wxml - 消息通知-->
+<view class="messages-page">
+  <!-- 消息列表 -->
+  <scroll-view class="messages-scroll" scroll-y="true">
+    <view class="messages-list">
+      <view 
+        class="message-item {{!item.isRead ? 'unread' : ''}}" 
+        wx:for="{{messages}}" 
+        wx:key="id"
+        bindtap="onMessageTap"
+        data-id="{{item.id}}">
+        
+        <!-- 消息图标 -->
+        <view class="message-icon-wrapper">
+          <view class="message-icon message-icon-{{item.type}}">
+            <image class="icon-image" src="{{item.icon}}" mode="aspectFit"></image>
+          </view>
+          <view class="unread-dot" wx:if="{{!item.isRead}}"></view>
+        </view>
+
+        <!-- 消息内容 -->
+        <view class="message-content">
+          <view class="message-header">
+            <text class="message-title">{{item.title}}</text>
+            <text class="message-time">{{item.time}}</text>
+          </view>
+          <text class="message-desc">{{item.description}}</text>
+          
+          <!-- 如果是合作失败，显示失败原因 -->
+          <view class="message-extra" wx:if="{{item.type === 'cooperation_failed' && item.reason}}">
+            <text class="extra-label">失败原因：</text>
+            <text class="extra-content">{{item.reason}}</text>
+          </view>
+        </view>
+
+        <!-- 箭头 -->
+        <view class="message-arrow">
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{messages.length === 0}}">
+      <image class="empty-icon" src="/images/icons/empty-message.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无消息通知</text>
+    </view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions" wx:if="{{messages.length > 0}}">
+    <view class="action-btn" bindtap="markAllAsRead">
+      <text class="action-text">全部标记已读</text>
+    </view>
+    <view class="action-btn action-btn-clear" bindtap="clearAllMessages">
+      <text class="action-text">清空全部消息</text>
+    </view>
+  </view>
+</view>

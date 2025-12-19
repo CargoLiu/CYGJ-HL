@@ -1,0 +1,337 @@
+<!--pages/query/query.wxml - 查询中心-->
+<view class="query-page">
+  <!-- 分类导航 -->
+  <scroll-view class="category-nav" scroll-x="true" scroll-with-animation="true">
+    <view class="nav-list">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        class="nav-item {{currentCategory === item.id ? 'active' : ''}}"
+        bindtap="switchCategory"
+        data-id="{{item.id}}"
+      >
+        <text class="nav-text">{{item.name}}</text>
+        <view class="nav-underline" wx:if="{{currentCategory === item.id}}"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 客户查询 -->
+  <view class="query-content" wx:if="{{currentCategory === 'customer'}}">
+    <!-- 搜索框和时间筛选 -->
+    <view class="search-filter-row">
+      <view class="search-box-inline">
+        <image class="search-icon" src="/images/icons/search.png" mode="aspectFit"></image>
+        <input 
+          class="search-input" 
+          placeholder="输入客户名称"
+          bindinput="onCustomerSearch"
+          value="{{customerKeyword}}"
+        />
+      </view>
+      <view class="filter-item-inline" bindtap="showTimeFilter">
+        <text class="filter-label">准入时间</text>
+        <text class="filter-value">{{timeFilterText}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="customer-stats">
+      <view class="stat-card {{statusFilterValue === 'pending' ? 'active' : ''}}" bindtap="filterByStatus" data-status="pending">
+        <text class="stat-value">{{customerStats.pending}}</text>
+        <text class="stat-label">待分配销售</text>
+      </view>
+      <view class="stat-card {{statusFilterValue === 'following' ? 'active' : ''}}" bindtap="filterByStatus" data-status="following">
+        <text class="stat-value following">{{customerStats.following}}</text>
+        <text class="stat-label">销售跟进中</text>
+      </view>
+      <view class="stat-card {{statusFilterValue === 'cooperated' ? 'active' : ''}}" bindtap="filterByStatus" data-status="cooperated">
+        <text class="stat-value cooperated">{{customerStats.cooperated}}</text>
+        <text class="stat-label">已促成合作</text>
+      </view>
+      <view class="stat-card {{statusFilterValue === 'failed' ? 'active' : ''}}" bindtap="filterByStatus" data-status="failed">
+        <text class="stat-value failed">{{customerStats.failed}}</text>
+        <text class="stat-label">未达成合作</text>
+      </view>
+    </view>
+
+    <!-- 客户列表 -->
+    <scroll-view class="result-list" scroll-y="true">
+      <view 
+        wx:for="{{customerList}}" 
+        wx:key="id"
+        class="result-item"
+        bindtap="viewCustomerDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="item-header">
+          <view class="item-header-left">
+            <image class="info-icon" src="/images/icons/chaxun/kehu-2.png" mode="aspectFit"></image>
+            <text class="item-title">{{item.name}}</text>
+          </view>
+          <view class="status-tag status-{{item.statusType}}">{{item.status}}</view>
+        </view>
+        <view class="item-info">
+          <text class="info-label">客户联系人：</text>
+          <text class="info-value">{{item.manager}}</text>
+        </view>
+        <view class="item-info">
+          <text class="info-label">电话：</text>
+          <text class="info-value">{{item.phone}}</text>
+        </view>
+        <view class="item-info">
+          <text class="info-label">准入时间：</text>
+          <text class="info-value">{{item.submitTime}}</text>
+          <!-- 待分配销售状态显示重新编辑按钮 -->
+          <button wx:if="{{item.statusValue === 'pending'}}" class="edit-btn" catchtap="editCustomer" data-id="{{item.id}}">
+            重新编辑
+          </button>
+        </view>
+        <view class="item-info" wx:if="{{item.caobangSales}}">
+          <text class="info-label caobang-sales-label">漕邦销售：</text>
+          <text class="info-value caobang-sales-value">{{item.caobangSales}} {{item.caobangSalesPhone}}</text>
+        </view>
+        <view class="item-info" wx:if="{{item.statusValue === 'failed' && item.failReason}}">
+          <text class="info-label fail-reason">未达成原因：</text>
+          <text class="info-value fail-reason">{{item.failReason}}</text>
+        </view>
+      </view>
+      <view class="empty-tip" wx:if="{{customerList.length === 0}}">
+        <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无客户记录</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单查询 -->
+  <view class="query-content" wx:if="{{currentCategory === 'order'}}">
+    <!-- 搜索框和时间筛选 -->
+    <view class="search-filter-row">
+      <view class="search-box-inline">
+        <image class="search-icon" src="/images/icons/search.png" mode="aspectFit"></image>
+        <input 
+          class="search-input" 
+          placeholder="输入订单编号"
+          bindinput="onOrderSearch"
+          value="{{orderKeyword}}"
+        />
+      </view>
+      <view class="filter-item-inline" bindtap="showOrderTimeFilter">
+        <text class="filter-label">下单时间</text>
+        <text class="filter-value">{{orderTimeFilterText}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="order-stats">
+      <view class="stat-card {{orderStatusFilterValue === 'pending' ? 'active' : ''}}" bindtap="filterByOrderStatus" data-status="pending">
+        <text class="stat-value">{{orderStats.pending}}</text>
+        <text class="stat-label">待发货</text>
+      </view>
+      <view class="stat-card {{orderStatusFilterValue === 'shipping' ? 'active' : ''}}" bindtap="filterByOrderStatus" data-status="shipping">
+        <text class="stat-value shipping">{{orderStats.shipping}}</text>
+        <text class="stat-label">运输中</text>
+      </view>
+      <view class="stat-card {{orderStatusFilterValue === 'completed' ? 'active' : ''}}" bindtap="filterByOrderStatus" data-status="completed">
+        <text class="stat-value completed">{{orderStats.completed}}</text>
+        <text class="stat-label">已完成</text>
+      </view>
+    </view>
+
+    <!-- 订单列表 -->
+    <scroll-view class="result-list" scroll-y="true">
+      <view 
+        wx:for="{{orderList}}" 
+        wx:key="id"
+        class="result-item"
+        bindtap="viewOrderDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="item-header">
+          <view class="item-header-left">
+            <image class="info-icon" src="/images/icons/chaxun/dingdan-2.png" mode="aspectFit"></image>
+            <text class="item-title">{{item.orderNo}}</text>
+          </view>
+          <view class="status-tag status-{{item.statusType}}">{{item.status}}</view>
+        </view>
+        <view class="item-info">
+          <text class="info-label">客户名称：</text>
+          <text class="info-value">{{item.customerName}}</text>
+        </view>
+        <view class="item-info">
+          <text class="info-label">运输方式：</text>
+          <text class="info-value">{{item.transportMode}}</text>
+        </view>
+        <view class="item-info">
+          <text class="info-label">下单时间：</text>
+          <text class="info-value">{{item.dealTime}}</text>
+        </view>
+        <view class="item-info" wx:if="{{item.statusValue === 'completed' && item.commission}}">
+          <text class="info-label commission-value">居间费：</text>
+          <text class="info-value commission-value">¥{{item.commission}}</text>
+        </view>
+      </view>
+      <view class="empty-tip" wx:if="{{orderList.length === 0}}">
+        <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无订单记录</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 收益查询 -->
+  <view class="query-content" wx:if="{{currentCategory === 'income'}}">
+    <!-- 筛选条件 -->
+    <view class="filter-box">
+      <view class="filter-item" bindtap="showIncomeCategoryFilter">
+        <text class="filter-label">收益类别</text>
+        <text class="filter-value">{{incomeCategoryFilterText}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+      <view class="filter-item" bindtap="showIncomeTimeFilter">
+        <text class="filter-label">时间范围</text>
+        <text class="filter-value">{{incomeTimeFilterText}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+    </view>
+
+    <!-- 汇总信息 -->
+    <view class="summary-cards">
+      <view class="summary-card">
+        <text class="summary-label total">累计收益</text>
+        <text class="summary-value">¥{{incomeSummary.total}}</text>
+      </view>
+      <view class="summary-card">
+        <text class="summary-label pending">待提现</text>
+        <text class="summary-value pending">¥{{incomeSummary.pending}}</text>
+      </view>
+      <view class="summary-card">
+        <text class="summary-label settled">已提现</text>
+        <text class="summary-value settled">¥{{incomeSummary.settled}}</text>
+      </view>
+    </view>
+
+    <!-- 收益列表 -->
+    <scroll-view class="result-list" scroll-y="true">
+      <view 
+        wx:for="{{incomeList}}" 
+        wx:key="id"
+        class="result-item"
+      >
+        <view class="item-header">
+          <view class="item-header-left">
+            <image wx:if="{{item.type==='居间费'}}" class="info-icon" src="/images/icons/chaxun/qiandai-3.png" mode="aspectFit"></image>
+            <image wx:elif="{{item.type==='分销商提成'}}" class="info-icon" src="/images/icons/chaxun/shuju-touzirenku.png" mode="aspectFit"></image>
+            <text class="item-title">{{item.type}}</text>
+          </view>
+          <text class="income-amount status-{{item.statusType}}">+¥{{item.amount}}</text>
+        </view>
+        <view class="item-info">
+          <text class="info-label">关联对象：</text>
+          <text class="info-value">{{item.related}}</text>
+        </view>
+        <view class="item-info">
+          <text class="info-label">结算状态：</text>
+          <view class="status-tag status-{{item.statusType}}">{{item.settlementStatus}}</view>
+        </view>
+        <view class="item-info" wx:if="{{item.settlementTime}}">
+          <text class="info-label">结算时间：</text>
+          <text class="info-value">{{item.settlementTime}}</text>
+        </view>
+        <view class="settlement-tip" wx:if="{{item.statusType === 'pending'}}">
+          <text class="tip-icon">💡</text>
+          <text class="tip-text">请到"我的-收益提现"界面完成结算</text>
+        </view>
+      </view>
+      <view class="empty-tip" wx:if="{{incomeList.length === 0}}">
+        <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无收益记录</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 分销商查询 -->
+  <view class="query-content" wx:if="{{currentCategory === 'distributor'}}">
+    <!-- 搜索框 -->
+    <view class="search-box">
+      <image class="search-icon" src="/images/icons/search.png" mode="aspectFit"></image>
+      <input 
+        class="search-input" 
+        placeholder="输入分销商姓名或手机号"
+        bindinput="onDistributorSearch"
+        value="{{distributorKeyword}}"
+      />
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="distributor-stats">
+      <view class="stat-card {{distributorStatusFilterValue === 'pending' ? 'active' : ''}}" bindtap="filterByDistributorStatus" data-status="pending">
+        <text class="stat-value">{{distributorStats.pending}}</text>
+        <text class="stat-label">待审核</text>
+      </view>
+      <view class="stat-card {{distributorStatusFilterValue === 'approved' ? 'active' : ''}}" bindtap="filterByDistributorStatus" data-status="approved">
+        <text class="stat-value approved">{{distributorStats.approved}}</text>
+        <text class="stat-label">已审核</text>
+      </view>
+      <view class="stat-card {{distributorStatusFilterValue === 'rejected' ? 'active' : ''}}" bindtap="filterByDistributorStatus" data-status="rejected">
+        <text class="stat-value rejected">{{distributorStats.rejected}}</text>
+        <text class="stat-label">已驳回</text>
+      </view>
+    </view>
+
+    <!-- 分销商列表 -->
+    <scroll-view class="result-list" scroll-y="true">
+      <view 
+        wx:for="{{distributorList}}" 
+        wx:key="id"
+        class="result-item"
+        bindtap="viewDistributorDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="item-header">
+          <view class="item-header-left">
+            <image class="info-icon" src="/images/icons/chaxun/gongyingshang-2.png" mode="aspectFit"></image>
+            <text class="item-title">{{item.name}}</text>
+          </view>
+          <view class="status-tag status-{{item.statusValue}}">{{item.status}}</view>
+        </view>
+        <view class="item-info">
+          <text class="info-label">身份类型：</text>
+          <text class="info-value">{{item.identity}}</text>
+        </view>
+        <view class="item-info">
+          <text class="info-label">准入时间：</text>
+          <text class="info-value">{{item.joinTime}}</text>
+        </view>
+        <view class="item-info" wx:if="{{item.statusValue === 'approved' && item.approvalDate}}">
+          <text class="info-label">审核日期：</text>
+          <text class="info-value">{{item.approvalDate}}</text>
+        </view>
+        <view class="item-info" wx:if="{{item.statusValue === 'approved'}}">
+          <text class="info-label">关联客户数：</text>
+          <text class="info-value">{{item.customerCount}}个</text>
+        </view>
+        <!-- 已驳回状态显示驳回时间和原因 -->
+        <view class="item-info" wx:if="{{item.statusValue === 'rejected' && item.rejectTime}}">
+          <text class="info-label reject-label">驳回时间：</text>
+          <text class="info-value reject-time-value">{{item.rejectTime}}</text>
+        </view>
+        <view class="item-info" wx:if="{{item.statusValue === 'rejected' && item.rejectReason}}">
+          <text class="info-label reject-reason-label">驳回原因：</text>
+          <text class="info-value reject-reason-value">{{item.rejectReason}}</text>
+        </view>
+        <!-- 已驳回状态显示重新提交按钮 -->
+        <view class="item-info" wx:if="{{item.statusValue === 'rejected'}}">
+          <button class="resubmit-btn" catchtap="resubmitDistributor" data-item="{{item}}">
+            重新提交
+          </button>
+        </view>
+      </view>
+      <view class="empty-tip" wx:if="{{distributorList.length === 0}}">
+        <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+        <text class="empty-text">暂无分销商记录</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

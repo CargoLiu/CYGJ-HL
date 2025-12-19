@@ -1,0 +1,28 @@
+<!--pages/airport-query/airport-query.wxml - 世界机场查询-->
+<view class="page">
+  <view class="search-box">
+    <input class="search-input" placeholder="输入机场名称、三字码或城市" bindinput="onSearchInput" bindconfirm="onSearch" value="{{searchKey}}" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="result-list" wx:if="{{filteredAirports.length > 0}}">
+    <view class="result-header">
+      <text class="col-code">三字码</text>
+      <text class="col-name">机场名称</text>
+      <text class="col-city">城市</text>
+    </view>
+    <view class="result-item" wx:for="{{filteredAirports}}" wx:key="code" bindtap="showDetail" data-item="{{item}}">
+      <text class="col-code code-text">{{item.code}}</text>
+      <text class="col-name">{{item.nameEn}}</text>
+      <text class="col-city">{{item.city}}</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{searched && filteredAirports.length === 0}}">
+    <text class="empty-text">未找到相关机场</text>
+  </view>
+
+  <view class="tips">
+    <text class="tips-text">* 点击机场可查看详细信息</text>
+  </view>
+</view>

@@ -1,0 +1,141 @@
+<!--pages/distributor-apply/distributor-apply.wxml - 分销商准入申请-->
+<view class="page">
+  <!-- 核心表单区 -->
+  <view class="form-section">
+    <!-- 基础信息标题 -->
+    <view class="section-title">基础信息</view>
+
+    <!-- 分销商姓名 -->
+    <view class="form-item">
+      <text class="form-label">分销商姓名 <text class="required">*</text></text>
+      <input 
+        class="form-input" 
+        placeholder="请输入真实姓名" 
+        value="{{formData.name}}"
+        bindinput="onNameInput"
+        maxlength="20"
+      />
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <radio-group class="radio-group" bindchange="onGenderChange">
+        <label class="radio-item" wx:for="{{genderOptions}}" wx:key="value">
+          <radio value="{{item.value}}" checked="{{formData.gender === item.value}}" color="#FFB71B" />
+          <text class="radio-text">{{item.label}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 分销商手机号 -->
+    <view class="form-item">
+      <text class="form-label">分销商手机号 <text class="required">*</text></text>
+      <view class="phone-input-box">
+        <text class="area-code">+86</text>
+        <input 
+          class="form-input phone-input" 
+          type="number"
+          placeholder="请输入手机号" 
+          value="{{formData.phone}}"
+          bindinput="onPhoneInput"
+          maxlength="11"
+        />
+      </view>
+    </view>
+
+    <!-- 社会身份 -->
+    <view class="form-item">
+      <text class="form-label">社会身份 <text class="required">*</text></text>
+      <picker 
+        class="picker" 
+        mode="selector" 
+        range="{{identityOptions}}" 
+        value="{{formData.identityIndex}}" 
+        bindchange="onIdentityChange"
+      >
+        <view class="picker-view">
+          <text class="picker-text {{formData.identityIndex !== -1 ? '' : 'placeholder'}}">
+            {{formData.identityIndex !== -1 ? identityOptions[formData.identityIndex] : '请选择社会身份'}}
+          </text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 其他身份说明 -->
+    <view class="form-item" wx:if="{{formData.identityIndex === 4}}">
+      <input 
+        class="form-input" 
+        placeholder="请补充说明您的身份" 
+        value="{{formData.identityOther}}"
+        bindinput="onIdentityOtherInput"
+      />
+    </view>
+
+    <!-- 推荐人信息 -->
+    <view class="form-item">
+      <text class="form-label">推荐人信息 <text class="required">*</text></text>
+      <view class="referrer-box">
+        <view class="referrer-item">
+          <text class="referrer-label">推荐人姓名：</text>
+          <input 
+            class="referrer-input" 
+            placeholder="自动填充" 
+            value="{{formData.referrerName}}"
+            bindinput="onReferrerNameInput"
+          />
+        </view>
+        <view class="referrer-item">
+          <text class="referrer-label">推荐人手机：</text>
+          <input 
+            class="referrer-input" 
+            type="number"
+            placeholder="自动填充" 
+            value="{{formData.referrerPhone}}"
+            bindinput="onReferrerPhoneInput"
+            maxlength="11"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 与您的关系 -->
+    <view class="form-item">
+      <text class="form-label">与您的关系 <text class="required">*</text></text>
+      <input 
+        class="form-input" 
+        placeholder="请输入与推荐人的关系" 
+        value="{{formData.relationship}}"
+        bindinput="onRelationshipInput"
+      />
+    </view>
+
+    <!-- 从业经验 -->
+    <view class="form-item">
+      <text class="form-label">从业经验（选填）</text>
+      <textarea 
+        class="form-textarea" 
+        placeholder="可填写物流/外贸相关从业年限、核心资源说明（选填）" 
+        value="{{formData.experience}}"
+        bindinput="onExperienceInput"
+        maxlength="200"
+        auto-height
+        show-confirm-bar="{{false}}"
+      />
+      <text class="textarea-counter">{{formData.experience.length}}/200</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="button-section">
+    <button class="reset-btn" bindtap="resetForm">重置</button>
+    <button 
+      class="submit-btn {{canSubmit ? '' : 'disabled'}}" 
+      bindtap="handleSubmit"
+      disabled="{{!canSubmit}}"
+    >
+      {{submitting ? '提交中...' : '提交申请'}}
+    </button>
+  </view>
+</view>

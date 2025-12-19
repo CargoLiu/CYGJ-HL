@@ -1,0 +1,107 @@
+<!--pages/onboarding/onboarding.wxml - 加盟引导页-->
+<view class="onboarding-page">
+  <!-- 顶部品牌标识区 -->
+  <view class="brand-header">
+    <view class="brand-info">
+      <image class="brand-logo" src="/images/logo/chohelp-logo.png" mode="aspectFit"></image>
+      <text class="brand-slogan">省心选漕邦 | 票票有保障</text>
+    </view>
+    <view class="about-btn" bindtap="goToAbout">
+      <text class="about-text">关于漕邦</text>
+    </view>
+  </view>
+
+  <!-- 主视觉/宣传语区 -->
+  <view class="hero-section">
+    <!-- 背景图片 -->
+    <image class="hero-bg-image" src="/images/hero-background.jpg" mode="aspectFill"></image>
+    
+    <text class="hero-title">漕邦渠道合伙人计划</text>
+    <text class="hero-subtitle">0 投资・常回报・共享全球物流资源</text>
+    
+    <view class="steps-flow">
+      <!-- 步骤1 -->
+      <view class="step-box">
+        <view class="step-icon step-icon-1">
+          <image class="icon-image icon-image-1" src="/images/icons/jiameng-2.png" mode="aspectFit"></image>
+        </view>
+        <text class="step-label">加盟漕邦</text>
+      </view>
+
+      <!-- 箭头 -->
+      <view class="arrow-wrapper">
+        <text class="arrow">→</text>
+      </view>
+
+      <!-- 步骤2 -->
+      <view class="step-box">
+        <view class="step-icon step-icon-2">
+          <image class="icon-image icon-image-2" src="/images/icons/yidenglu.png" mode="aspectFit"></image>
+        </view>
+        <text class="step-label">成交客户</text>
+      </view>
+
+      <!-- 箭头 -->
+      <view class="arrow-wrapper">
+        <text class="arrow">→</text>
+      </view>
+
+      <!-- 步骤3 -->
+      <view class="step-box">
+        <view class="step-icon step-icon-3">
+          <image class="icon-image icon-image-3" src="/images/icons/qiandai.png" mode="aspectFit"></image>
+        </view>
+        <text class="step-label">收益提现</text>
+      </view>
+    </view>
+    
+    <!-- 加盟按钮组 -->
+    <view class="hero-buttons">
+      <view class="hero-join-btn" bindtap="goToJoin">
+        <text class="hero-join-text">立即加盟</text>
+        <text class="hero-join-arrow">→</text>
+      </view>
+      
+      <view class="hero-detail-btn" bindtap="goToDetail">
+        <text class="hero-detail-text">了解详情</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加盟功能区 -->
+  <view class="join-section">
+    <!-- 底部按钮区 -->
+    <view class="join-bottom-buttons">
+      <!-- 漕邦宣传图 -->
+      <image class="chohelp-banner" src="/images/chohelp-banner.jpg" mode="widthFix" bindtap="goToAbout"></image>
+      
+      <!-- 卡片区域（并排布局） -->
+      <view class="join-cards-row">
+        <!-- 联系我们 -->
+        <view class="side-card" bindtap="contactUs">
+          <view class="side-card-content">
+            <image class="side-card-icon side-card-icon-manual" src="/images/icons/lianxiwomen.png" mode="aspectFit"></image>
+            <text class="side-card-title">联系我们</text>
+          </view>
+        </view>
+
+        <!-- 常见问题 -->
+        <view class="side-card" bindtap="goToFAQ">
+          <view class="side-card-content">
+            <image class="side-card-icon side-card-icon-faq" src="/images/icons/wenti.png" mode="aspectFit"></image>
+            <text class="side-card-title">常见问题</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 按钮行 -->
+      <view class="bottom-buttons-row">
+        <!-- 已有账户，立即登录 -->
+        <view class="login-btn login-btn-full" bindtap="goToLogin">
+          <text class="login-text">已有账户，立即登录</text>
+          <text class="login-arrow">→</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

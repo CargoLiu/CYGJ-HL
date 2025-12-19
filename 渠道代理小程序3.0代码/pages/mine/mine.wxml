@@ -1,0 +1,206 @@
+<!--pages/mine/mine.wxml - 漕邦我的页面-->
+<view class="mine-page">
+  <!-- 自定义导航栏返回按钮 -->
+  <view class="custom-navbar" wx:if="{{showBackButton}}">
+    <view class="navbar-back" bindtap="goBack">
+      <image class="back-icon-black" src="/images/icons/back-black.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 顶部区域（包含品牌和用户信息） -->
+  <view class="top-section">
+    <!-- 顶部品牌区域 -->
+    <view class="brand-header">
+      <view class="brand-content">
+        <image class="brand-logo" src="/images/chohelp-logo-white.png" mode="aspectFit"></image>
+        <text class="brand-slogan">省心选漕邦 | 票票有保障</text>
+      </view>
+    </view>
+
+    <!-- 用户信息卡片 -->
+    <view class="user-info-card">
+      <view class="user-top">
+        <image class="user-avatar" src="{{userInfo.avatar || '/images/touxiang.png'}}" mode="aspectFill"></image>
+        <view class="user-details">
+          <text class="user-name">{{userInfo.name || '用户昵称'}}</text>
+          <text class="user-phone">{{userInfo.phone || '18521948440'}}</text>
+        </view>
+        <!-- 设置按钮 -->
+        <view class="settings-btn" bindtap="goToSettings">
+          <text class="settings-text">设置</text>
+        </view>
+      </view>
+
+      <!-- 虚线分隔 -->
+      <view class="card-divider"></view>
+
+      <!-- 身份信息 -->
+      <view class="identity-info">
+        <view class="identity-item">
+          <text class="identity-label">加入日期</text>
+          <text class="identity-value">{{userInfo.joinTime || '2024-01-01'}}</text>
+        </view>
+        <view class="identity-divider"></view>
+        <view class="identity-item">
+          <text class="identity-label">加入天数</text>
+          <text class="identity-value">{{userInfo.joinDays || 0}} 天</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据概览卡片 -->
+  <view class="overview-section">
+    <view class="overview-card">
+      <!-- 第一行 -->
+      <view class="overview-row">
+        <!-- 我的权益 -->
+        <view class="overview-item" bindtap="goToRights">
+          <view class="overview-icon-box">
+            <image class="overview-icon-image" src="/images/icons/jiangjinjilu.png" mode="aspectFit"></image>
+          </view>
+          <view class="overview-content">
+            <text class="overview-label">我的权益</text>
+            <text class="overview-value">居间费 {{rightsInfo.rate || '12%'}}</text>
+            <text class="overview-desc">累计三年不间断提成</text>
+          </view>
+        </view>
+
+        <!-- 竖向虚线 -->
+        <view class="overview-divider-v"></view>
+
+        <!-- 我的收益 -->
+        <view class="overview-item" bindtap="goToIncomeQuery">
+          <view class="overview-icon-box">
+            <image class="overview-icon-image" src="/images/icons/shouyi.png" mode="aspectFit"></image>
+          </view>
+          <view class="overview-content">
+            <text class="overview-label">我的收益</text>
+            <text class="overview-value">¥{{incomeInfo.total || '0.00'}}</text>
+            <text class="overview-desc">累计收益</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 横向虚线 -->
+      <view class="overview-divider-h"></view>
+
+      <!-- 第二行 -->
+      <view class="overview-row">
+        <!-- 我的客户 -->
+        <view class="overview-item" bindtap="goToCustomerQuery">
+          <view class="overview-icon-box">
+            <image class="overview-icon-image" src="/images/icons/wodetuandui.png" mode="aspectFit"></image>
+          </view>
+          <view class="overview-content">
+            <text class="overview-label">我的客户</text>
+            <text class="overview-value">{{customerInfo.count || '0'}} 家</text>
+            <text class="overview-desc">已合作客户</text>
+          </view>
+        </view>
+
+        <!-- 竖向虚线 -->
+        <view class="overview-divider-v"></view>
+
+        <!-- 我的分销商 -->
+        <view class="overview-item" bindtap="goToDistributorQuery">
+          <view class="overview-icon-box">
+            <image class="overview-icon-image" src="/images/icons/fenxiao.png" mode="aspectFit"></image>
+          </view>
+          <view class="overview-content">
+            <text class="overview-label">我的分销商</text>
+            <text class="overview-value">{{distributorInfo.count || '0'}} 人</text>
+            <text class="overview-desc">已审核分销商</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 综合管理区域 -->
+  <view class="income-section">
+    <view class="income-grid">
+      <!-- 1. 收款账号 -->
+      <view class="income-item card" bindtap="goToBankAccount">
+        <view class="income-icon-box">
+          <image class="income-icon-image" src="/images/icons/shoukuan.png" mode="aspectFit"></image>
+        </view>
+        <text class="income-item-name">收款账号</text>
+      </view>
+
+      <!-- 2. 收益提现 -->
+      <view class="income-item card" bindtap="goToWithdrawRecord">
+        <view class="income-icon-box">
+          <image class="income-icon-image" src="/images/icons/shouyishenqing.png" mode="aspectFit"></image>
+        </view>
+        <text class="income-item-name">收益提现</text>
+      </view>
+
+      <!-- 3. 我的奖金 -->
+      <view class="income-item card" bindtap="goToBonus">
+        <view class="income-icon-box">
+          <image class="income-icon-image" src="/images/icons/xieyi.png" mode="aspectFit"></image>
+        </view>
+        <text class="income-item-name">合作协议</text>
+      </view>
+
+      <!-- 4. 常见问题 -->
+      <view class="income-item card" bindtap="goToFAQ">
+        <view class="income-icon-box">
+          <image class="income-icon-image" src="/images/icons/wenti-2.png" mode="aspectFit"></image>
+        </view>
+        <text class="income-item-name">常见问题</text>
+      </view>
+
+      <!-- 5. 联系客服 -->
+      <view class="income-item card" bindtap="contactService">
+        <view class="income-icon-box">
+          <image class="income-icon-image" src="/images/icons/lianxikefu.png" mode="aspectFit"></image>
+        </view>
+        <text class="income-item-name">联系客服</text>
+      </view>
+
+      <!-- 6. 业务赋能 -->
+      <view class="income-item card" bindtap="goToEmpowerment">
+        <view class="income-icon-box">
+          <image class="income-icon-image" src="/images/icons/funeng.png" mode="aspectFit"></image>
+        </view>
+        <text class="income-item-name">业务赋能</text>
+      </view>
+    </view>
+  </view>
+
+
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- 版权信息 -->
+  <view class="copyright-section">
+    <text class="copyright-text">版本号：V1.0.0 | 版权所有 © 广东漕邦国际物流有限公司</text>
+  </view>
+
+  <!-- 联系客服弹窗 -->
+  <view class="contact-modal" wx:if="{{showContactModal}}" bindtap="closeContactModal">
+    <view class="contact-modal-content" catchtap="preventClose">
+      <view class="contact-modal-title">联系客服</view>
+      <view class="contact-modal-body">
+        <view class="contact-item">
+          <text class="contact-label">客服电话：</text>
+          <text class="contact-value">400-888-6688</text>
+        </view>
+        <view class="contact-item">
+          <text class="contact-label">工作时间：</text>
+          <text class="contact-value">9:00-18:00</text>
+        </view>
+        <view class="contact-item">
+          <text class="contact-label">微信客服：</text>
+          <text class="contact-value">caoyuntong666</text>
+        </view>
+      </view>
+      <view class="contact-modal-btn" bindtap="closeContactModal">我知道了</view>
+    </view>
+  </view>
+</view>

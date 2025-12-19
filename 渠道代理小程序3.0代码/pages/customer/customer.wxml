@@ -1,0 +1,141 @@
+<!--pages/customer/customer.wxml - 客户管理-->
+<view class="page">
+  <!-- 品牌区域 -->
+  <view class="brand-header">
+    <view class="brand-content">
+      <image class="brand-logo" src="/images/chohelp-logo-white.png" mode="aspectFit"></image>
+      <text class="brand-slogan">省心选漕邦 | 票票有保障</text>
+    </view>
+  </view>
+
+  <!-- 顶部统计卡片 -->
+  <view class="stats-card card">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.leads || 0}}</text>
+      <text class="stat-label">已提交线索</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value text-success">{{stats.signed || 0}}</text>
+      <text class="stat-label">已成交</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value text-warning">{{stats.pending || 0}}</text>
+      <text class="stat-label">未成交</text>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'leads' ? 'active' : ''}}" bindtap="switchTab" data-tab="leads">
+      <text>已提交线索</text>
+    </view>
+    <view class="tab-item {{activeTab === 'signed' ? 'active' : ''}}" bindtap="switchTab" data-tab="signed">
+      <text>已成交</text>
+    </view>
+    <view class="tab-item {{activeTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      <text>未成交</text>
+    </view>
+  </view>
+
+  <!-- 已提交线索列表 -->
+  <view class="customer-list" wx:if="{{activeTab === 'leads'}}">
+    <view class="customer-item card" wx:for="{{leadsList}}" wx:key="id" bindtap="goToLeadDetail" data-id="{{item.id}}">
+      <view class="customer-header">
+        <view class="company-name">{{item.customerName}}</view>
+        <view class="tag tag-info">待跟进</view>
+      </view>
+      <view class="customer-info">
+        <view class="info-row">
+          <text class="label">负责人：</text>
+          <text class="value">{{item.manager}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话：</text>
+          <text class="value">{{item.phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">提交时间：</text>
+          <text class="value">{{item.submitTime}}</text>
+        </view>
+      </view>
+      <!-- 编辑按钮 -->
+      <view class="edit-btn" catchtap="goToEditLead" data-id="{{item.id}}">
+        <text class="edit-icon">✏️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已成交列表 -->
+  <view class="customer-list" wx:if="{{activeTab === 'signed'}}">
+    <view class="customer-item card" wx:for="{{signedList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="customer-header">
+        <view class="company-name">{{item.companyName}}</view>
+        <view class="tag tag-success">已成交</view>
+      </view>
+      <view class="customer-info">
+        <view class="info-row">
+          <text class="label">最近成交：</text>
+          <text class="value">{{item.lastOrderDate}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">引进日期：</text>
+          <text class="value">{{item.createDate}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">提成费率：</text>
+          <text class="value text-primary">{{item.commissionRate}}%</text>
+        </view>
+        <view class="info-row">
+          <text class="label">订单数：</text>
+          <text class="value">{{item.orderCount}}笔</text>
+        </view>
+        <view class="info-row">
+          <text class="label">剩余有效期：</text>
+          <text class="value">{{item.validMonths}}个月</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未成交列表 -->
+  <view class="customer-list" wx:if="{{activeTab === 'pending'}}">
+    <view class="customer-item card" wx:for="{{pendingList}}" wx:key="id" bindtap="goToPendingDetail" data-id="{{item.id}}">
+      <view class="customer-header">
+        <view class="company-name">{{item.companyName}}</view>
+        <view class="tag tag-warning">{{item.statusText}}</view>
+      </view>
+      <view class="customer-info">
+        <view class="info-row">
+          <text class="label">联系人：</text>
+          <text class="value">{{item.contact}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">联系电话：</text>
+          <text class="value">{{item.phone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">提交时间：</text>
+          <text class="value">{{item.submitTime}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">未成交原因：</text>
+          <text class="value failure-reason">{{item.failureReason.length > 20 ? item.failureReason.substring(0, 20) + '...' : item.failureReason}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{(activeTab === 'leads' && leadsList.length === 0) || (activeTab === 'signed' && signedList.length === 0) || (activeTab === 'pending' && pendingList.length === 0)}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无{{activeTab === 'leads' ? '已提交线索' : activeTab === 'signed' ? '已成交客户' : '未成交客户'}}</text>
+  </view>
+
+  <!-- 底部录入客户线索按钮 -->
+  <view class="bottom-btn-container">
+    <button class="add-lead-btn" bindtap="goToAddLead">
+      <text class="btn-icon">➕</text>
+      <text>录入客户线索</text>
+    </button>
+  </view>
+</view>

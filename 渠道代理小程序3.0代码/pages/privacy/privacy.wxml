@@ -1,0 +1,23 @@
+<!--pages/privacy/privacy.wxml - 隐私政策-->
+<view class="page">
+  <view class="content-card card">
+    <text class="title">漕运通隐私政策</text>
+    <text class="update-time">更新时间：2023年12月01日</text>
+    <view class="content">
+      <text class="section-title">一、信息收集</text>
+      <text class="section-text">我们会收集您的基本信息（昵称、头像）、联系方式（手机号）以及使用数据，用于提供服务和优化体验。</text>
+      
+      <text class="section-title">二、信息使用</text>
+      <text class="section-text">您的信息将用于：\n1. 提供平台服务\n2. 账户管理和身份验证\n3. 佣金结算\n4. 客户服务</text>
+      
+      <text class="section-title">三、信息保护</text>
+      <text class="section-text">我们采用行业标准的安全措施保护您的信息，防止未经授权的访问、使用或泄露。</text>
+      
+      <text class="section-title">四、信息共享</text>
+      <text class="section-text">未经您同意，我们不会与第三方共享您的个人信息，法律要求的除外。</text>
+      
+      <text class="section-title">五、您的权利</text>
+      <text class="section-text">您有权访问、更正或删除您的个人信息。如有需要，请联系客服。</text>
+    </view>
+  </view>
+</view>

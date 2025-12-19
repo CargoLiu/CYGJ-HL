@@ -1,0 +1,329 @@
+/* pages/join-apply/join-apply.wxss - 渠道合伙人准入申请表样式 */
+
+.apply-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 30rpx 0 40rpx;
+  box-sizing: border-box;
+}
+
+.apply-container {
+  width: 100%;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+/* 申请表单 */
+.apply-form {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.label-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.required {
+  font-size: 26rpx;
+  color: #ff4d4f;
+  margin-left: 4rpx;
+}
+
+.optional {
+  font-size: 22rpx;
+  color: #999999;
+  margin-left: 8rpx;
+  white-space: nowrap;
+}
+
+/* 输入框 */
+.form-input {
+  width: 100%;
+  height: 84rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #333333;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  background: #ffffff;
+  border-color: #FFB71B;
+  box-shadow: 0 0 0 4rpx rgba(255, 183, 27, 0.1);
+}
+
+.form-input::placeholder {
+  color: #bfbfbf;
+}
+
+/* 选择器 */
+.form-picker {
+  width: 100%;
+}
+
+.picker-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #333333;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.picker-display text {
+  line-height: normal;
+  display: block;
+}
+
+.picker-display .placeholder {
+  color: #bfbfbf;
+}
+
+.picker-display .arrow {
+  font-size: 36rpx;
+  color: #999999;
+  transform: rotate(90deg);
+  flex-shrink: 0;
+  line-height: normal;
+}
+
+/* 文本域 */
+.form-textarea {
+  width: 100%;
+  min-height: 180rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  padding: 18rpx;
+  font-size: 26rpx;
+  color: #333333;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+.form-textarea:focus {
+  background: #ffffff;
+  border-color: #FFB71B;
+  box-shadow: 0 0 0 4rpx rgba(255, 183, 27, 0.1);
+}
+
+.form-textarea::placeholder {
+  color: #bfbfbf;
+}
+
+.textarea-count {
+  text-align: right;
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 6rpx;
+}
+
+/* 性别单选框 */
+.radio-group {
+  display: flex;
+  gap: 40rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.radio-text {
+  font-size: 26rpx;
+  color: #333333;
+  white-space: nowrap;
+}
+
+/* 手机号输入行 */
+.phone-input-row {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.area-code-picker {
+  flex-shrink: 0;
+}
+
+.area-code-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  height: 84rpx;
+  padding: 0 20rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #333333;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.arrow-down {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.phone-input {
+  flex: 1;
+}
+
+/* 验证码输入行 */
+.verify-code-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.get-code-btn {
+  flex-shrink: 0;
+  height: 84rpx;
+  padding: 0 28rpx;
+  background: #FFB71B;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #ffffff;
+  border: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.get-code-btn::after {
+  border: none;
+}
+
+.get-code-btn:active {
+  background: #FF9900;
+}
+
+.get-code-btn.disabled {
+  background: #d9d9d9;
+  color: #999999;
+}
+
+/* 其他身份输入 */
+.other-input {
+  margin-top: 16rpx;
+}
+
+/* 同意条款 */
+.agreement-item {
+  margin-bottom: 0;
+}
+
+.agreement-label {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  line-height: 1.6;
+}
+
+.agreement-label checkbox {
+  transform: scale(0.7);
+}
+
+.agreement-text {
+  font-size: 22rpx;
+  color: #666666;
+  white-space: nowrap;
+}
+
+.agreement-link {
+  font-size: 22rpx;
+  color: #FFB71B;
+  text-decoration: underline;
+  margin: 0 2rpx;
+  white-space: nowrap;
+}
+
+/* 提交按钮 */
+.submit-section {
+  margin-top: 40rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 92rpx;
+  background: #FFB620;
+  border-radius: 46rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 20rpx rgba(255, 182, 32, 0.35);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+  background: #FF9900;
+  box-shadow: 0 4rpx 16rpx rgba(255, 182, 32, 0.45);
+}
+
+
+.submit-text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap;
+  letter-spacing: 1rpx;
+}
+
+/* 温馨提示 */
+.tips-section {
+  text-align: center;
+  margin-top: 32rpx;
+  padding: 0 20rpx;
+}
+
+.tips-text {
+  font-size: 22rpx;
+  color: #999999;
+  line-height: 1.6;
+}

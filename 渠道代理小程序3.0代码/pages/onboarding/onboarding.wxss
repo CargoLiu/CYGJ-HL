@@ -1,0 +1,723 @@
+/* pages/onboarding/onboarding.wxss - 加盟引导页样式 */
+.onboarding-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 140rpx 30rpx 40rpx;
+  position: relative;
+}
+
+.onboarding-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300rpx;
+  height: 300rpx;
+  background: radial-gradient(circle, rgba(24, 144, 255, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.onboarding-page::after {
+  content: '';
+  position: absolute;
+  bottom: 100rpx;
+  left: -100rpx;
+  width: 400rpx;
+  height: 400rpx;
+  background: radial-gradient(circle, rgba(64, 169, 255, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* 顶部品牌标识区 */
+.brand-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30rpx;
+  animation: fadeInDown 0.8s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-left: 10rpx;
+}
+
+.brand-logo {
+  width: 420rpx;
+  height: 110rpx;
+  filter: drop-shadow(0 2rpx 8rpx rgba(24, 144, 255, 0.15));
+}
+
+.brand-slogan {
+  font-size: 26rpx;
+  color: #666666;
+  letter-spacing: 1.5rpx;
+  font-weight: 500;
+  padding-left: 4rpx;
+}
+
+.about-btn {
+  padding: 18rpx 36rpx;
+  background: #003152;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 49, 82, 0.3);
+  border: 1rpx solid rgba(0, 49, 82, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 70rpx;
+}
+
+.about-btn:active {
+  transform: translateY(2rpx) scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0, 49, 82, 0.4);
+}
+
+.about-text {
+  font-size: 30rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 主视觉/宣传语区 */
+.hero-section {
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 100rpx 40rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+
+/* 背景图片 */
+.hero-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 49, 82, 0.3) 0%, rgba(0, 49, 82, 0.5) 100%);
+  z-index: 1;
+}
+
+.hero-section::after {
+  display: none;
+}
+
+.hero-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  margin: -50rpx auto 12rpx;
+  letter-spacing: 2rpx;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  text-align: center;
+  margin: 0 auto 40rpx;
+  padding-bottom: 20rpx;
+  letter-spacing: 1rpx;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.hero-subtitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 7rpx;
+  background: #FFB71B;
+  border-radius: 2rpx;
+  box-shadow: 0 2rpx 8rpx rgba(255, 183, 27, 0.5);
+  z-index: 2;
+}
+
+.steps-flow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10rpx);
+  border-radius: 24rpx;
+  padding: 28rpx 20rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.step-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  flex: 1;
+}
+
+
+.step-icon {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.step-icon::after {
+  display: none;
+}
+
+.step-icon-1 {
+  background: transparent;
+  box-shadow: none;
+}
+
+.step-icon-2 {
+  background: transparent;
+  box-shadow: none;
+}
+
+.step-icon-3 {
+  background: transparent;
+  box-shadow: none;
+}
+
+.icon-text {
+  font-size: 48rpx;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.2));
+}
+
+.icon-image {
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.2));
+}
+
+/* 图标1：我要加盟 */
+.icon-image-1 {
+  width: 95rpx;
+  height: 95rpx;
+}
+
+/* 图标2：成交客户 */
+.icon-image-2 {
+  width: 85rpx;
+  height: 85rpx;
+}
+
+/* 图标3：收益提现 */
+.icon-image-3 {
+  width: 70rpx;
+  height: 70rpx;
+}
+
+.step-label {
+  font-size: 30rpx;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 1rpx;
+  text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.3);
+}
+
+.arrow-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5rpx;
+  margin-top: 34rpx;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #FFB71B;
+  font-weight: bold;
+  filter: drop-shadow(0 2rpx 6rpx rgba(0, 0, 0, 0.3));
+}
+
+/* hero区域按钮组 */
+.hero-buttons {
+  margin-top: 60rpx;
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+  justify-content: center;
+}
+
+/* hero区域加盟按钮 */
+.hero-join-btn {
+  flex: 1;
+  padding: 24rpx 20rpx;
+  background: linear-gradient(135deg, #FFB71B 0%, #FF9900 100%);
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: 0 6rpx 20rpx rgba(255, 183, 27, 0.4);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 2;
+  animation: breathePulse 2s ease-in-out infinite;
+}
+
+.hero-join-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(255, 183, 27, 0.5);
+}
+
+/* hero区域了解详情按钮 */
+.hero-detail-btn {
+  flex: 1;
+  padding: 24rpx 20rpx;
+  background: #003152;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 49, 82, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-detail-btn:active {
+  transform: scale(0.98);
+  background: #004266;
+  box-shadow: 0 2rpx 8rpx rgba(0, 49, 82, 0.4);
+}
+
+.hero-detail-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1rpx;
+}
+
+.hero-join-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 1rpx;
+}
+
+.hero-join-arrow {
+  font-size: 32rpx;
+  color: #ffffff;
+  font-weight: bold;
+  animation: arrowSlide 1.5s ease-in-out infinite;
+}
+
+/* 加盟功能区（垂直布局） */
+.join-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 35rpx;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+  position: relative;
+  z-index: 1;
+}
+
+/* 卡片区域（并排布局） */
+.join-cards-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+/* 呼吸脉冲动画 */
+@keyframes breathePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+.side-card {
+  flex: 1;
+  background: #003152;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 49, 82, 0.3);
+  border: 2rpx solid rgba(0, 49, 82, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.side-card::before {
+  display: none;
+}
+
+.side-card:active {
+  transform: translateY(2rpx) scale(0.98);
+  box-shadow: 0 6rpx 24rpx rgba(0, 49, 82, 0.4);
+}
+
+.side-card-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.side-card-title {
+  font-size: 35rpx;
+  font-weight: bold;
+  color: #ffffff;
+  position: relative;
+  padding-bottom: 8rpx;
+}
+
+.side-card-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 3rpx;
+  background: #FFB71B;
+  border-radius: 2rpx;
+}
+
+.side-card-desc {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+
+.side-card-emoji {
+  font-size: 56rpx;
+  filter: drop-shadow(0 2rpx 8rpx rgba(255, 255, 255, 0.3));
+}
+
+.side-card-icon {
+  filter: drop-shadow(0 2rpx 8rpx rgba(255, 183, 27, 0.5));
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* 加盟手册图标 */
+.side-card-icon-manual {
+  width: 45rpx;
+  height: 45rpx;
+  transform: translateY(-3rpx);
+}
+
+/* 常见问题图标 */
+.side-card-icon-faq {
+  width: 45rpx;
+  height: 45rpx;
+  transform: translateY(-4rpx);
+}
+
+/* 加盟下方按钮区 */
+.join-bottom-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  animation: fadeIn 0.8s ease-out 0.6s both;
+  position: relative;
+  z-index: 1;
+}
+
+/* 漕邦宣传图 */
+.chohelp-banner {
+  width: 100%;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  margin-bottom: 0rpx;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chohelp-banner:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 按钮行容器 */
+.bottom-buttons-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.contact-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #FFD166 0%, #FFE0A3 100%);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  box-shadow: 0 4rpx 16rpx rgba(255, 183, 27, 0.4);
+  border: 1rpx solid rgba(255, 183, 27, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-btn:active {
+  transform: translateY(2rpx) scale(0.99);
+  background: linear-gradient(135deg, #FFC04D 0%, #FFD88A 100%);
+  box-shadow: 0 2rpx 12rpx rgba(255, 209, 102, 0.5);
+}
+
+.contact-icon {
+  font-size: 36rpx;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 49, 82, 0.2));
+}
+
+.contact-icon-image {
+  width: 36rpx;
+  height: 36rpx;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 49, 82, 0.3));
+}
+
+.contact-text {
+  font-size: 40rpx;
+  color: #003152;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+
+.login-btn {
+  flex: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #FFE0A3 0%, #FFF0D1 100%);
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 209, 102, 0.3);
+  box-shadow: 0 4rpx 16rpx rgba(255, 209, 102, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-btn:active {
+  transform: translateY(2rpx) scale(0.99);
+  background: linear-gradient(135deg, #FFD88A 0%, #FFE8B8 100%);
+  box-shadow: 0 2rpx 12rpx rgba(255, 224, 163, 0.4);
+}
+
+.login-btn-full {
+  flex: 1;
+}
+
+.login-text {
+  font-size: 28rpx;
+  color: #003152;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+
+.login-arrow {
+  font-size: 28rpx;
+  color: #003152;
+  font-weight: bold;
+  animation: arrowSlide 1.5s ease-in-out infinite;
+}
+
+/* 动画定义 */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    transform: scale(1.01);
+    box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.12);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(20rpx, -20rpx) rotate(180deg);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(180deg);
+  }
+}
+
+@keyframes titleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stepFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8rpx);
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes rippleWave {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes arrowBounce {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(10rpx);
+    opacity: 1;
+  }
+}
+
+@keyframes slideRight {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6rpx);
+  }
+}
+
+@keyframes arrowSlide {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4rpx);
+  }
+}
+
+@keyframes textShine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes textGlow {
+  0% {
+    filter: drop-shadow(0 0 8rpx rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    filter: drop-shadow(0 0 16rpx rgba(255, 255, 255, 0.8)) 
+            drop-shadow(0 0 24rpx rgba(255, 255, 255, 0.4));
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

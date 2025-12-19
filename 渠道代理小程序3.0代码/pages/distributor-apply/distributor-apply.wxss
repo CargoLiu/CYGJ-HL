@@ -1,0 +1,279 @@
+/* pages/distributor-apply/distributor-apply.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx 20rpx 40rpx;
+}
+
+/* 表单区域 */
+.form-section {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #FFB71B;
+}
+
+/* 表单项 */
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-left: 4rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: #999999;
+}
+
+/* 单选组 */
+.radio-group {
+  display: flex;
+  gap: 32rpx;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.radio-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 手机号输入 */
+.phone-input-box {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.area-code {
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333333;
+  border-right: 1rpx solid #e0e0e0;
+}
+
+.phone-input {
+  flex: 1;
+  background: transparent;
+  padding: 0 24rpx;
+}
+
+/* 选择器 */
+.picker-view {
+  width: 100%;
+  height: 88rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333333;
+  flex: 1;
+}
+
+.picker-text.placeholder {
+  color: #999999;
+}
+
+.picker-arrow {
+  font-size: 40rpx;
+  color: #999999;
+  font-weight: 300;
+  transform: rotate(-90deg);
+}
+
+/* 多选组 */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 0;
+}
+
+.checkbox-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+/* 推荐人信息 */
+.referrer-box {
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 24rpx;
+}
+
+.referrer-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.referrer-item:last-child {
+  margin-bottom: 0;
+}
+
+.referrer-label {
+  width: 180rpx;
+  font-size: 26rpx;
+  color: #666666;
+  flex-shrink: 0;
+}
+
+.referrer-input {
+  flex: 1;
+  height: 60rpx;
+  background: #ffffff;
+  border-radius: 8rpx;
+  padding: 0 16rpx;
+  font-size: 26rpx;
+  color: #333333;
+}
+
+/* 多行文本 */
+.form-textarea {
+  width: 100%;
+  min-height: 180rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #333333;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+.form-textarea::placeholder {
+  color: #999999;
+}
+
+.textarea-counter {
+  display: block;
+  text-align: right;
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 12rpx;
+}
+
+/* 合规承诺区 */
+.agreement-section {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.agreement-box {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.agreement-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.agreement-link {
+  color: #FFB71B;
+  text-decoration: underline;
+}
+
+/* 操作按钮区 */
+.button-section {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 0 env(safe-area-inset-bottom);
+}
+
+.reset-btn {
+  flex: 1;
+  height: 96rpx;
+  background: #ffffff;
+  border: 2rpx solid #d0d0d0;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #666666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reset-btn::after {
+  border: none;
+}
+
+.submit-btn {
+  flex: 2;
+  height: 96rpx;
+  background: linear-gradient(135deg, #FFB71B 0%, #FF9900 100%);
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 183, 27, 0.4);
+  border: none;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn.disabled {
+  background: #e0e0e0;
+  color: #999999;
+  box-shadow: none;
+}

@@ -1,0 +1,28 @@
+<!--pages/port-query/port-query.wxml - 世界港口查询-->
+<view class="page">
+  <view class="search-box">
+    <input class="search-input" placeholder="输入港口名称、五字码或国家" bindinput="onSearchInput" bindconfirm="onSearch" value="{{searchKey}}" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="result-list" wx:if="{{filteredPorts.length > 0}}">
+    <view class="result-header">
+      <text class="col-code">五字码</text>
+      <text class="col-name">港口名称</text>
+      <text class="col-country">国家/地区</text>
+    </view>
+    <view class="result-item" wx:for="{{filteredPorts}}" wx:key="code" bindtap="showDetail" data-item="{{item}}">
+      <text class="col-code code-text">{{item.code}}</text>
+      <text class="col-name">{{item.nameEn}}</text>
+      <text class="col-country">{{item.country}}</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{searched && filteredPorts.length === 0}}">
+    <text class="empty-text">未找到相关港口</text>
+  </view>
+
+  <view class="tips">
+    <text class="tips-text">* 点击港口可查看详细信息</text>
+  </view>
+</view>

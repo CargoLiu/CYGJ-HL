@@ -1,0 +1,145 @@
+/* pages/bank-account/bank-account.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 信息展示卡片 */
+.info-card {
+  margin-bottom: 20rpx;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.edit-btn {
+  padding: 12rpx 32rpx;
+  background-color: #FFB620;
+  color: #ffffff;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(255, 182, 32, 0.3);
+}
+
+.edit-btn::after {
+  border: none;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* 表单卡片 */
+.form-card {
+  margin-bottom: 20rpx;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-right: 4rpx;
+}
+
+.input {
+  width: 100%;
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.tip-text {
+  background-color: #fff7e6;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 32rpx;
+}
+
+.tip-text text {
+  font-size: 24rpx;
+  color: #faad14;
+  line-height: 1.6;
+}
+
+/* 按钮组 */
+.button-group {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #FFB620;
+  color: #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(255, 182, 32, 0.3);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #666666;
+  border: 2rpx solid #d9d9d9;
+}
+
+.btn-primary::after,
+.btn-secondary::after {
+  border: none;
+}

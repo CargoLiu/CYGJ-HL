@@ -1,0 +1,10 @@
+<!--pages/about/about.wxml - 关于漕邦-->
+<view class="page">
+  <scroll-view class="scroll-container" scroll-y="true">
+    <view class="images-container">
+      <view class="image-item" wx:for="{{images}}" wx:key="index" bindtap="previewImage" data-index="{{index}}">
+        <image src="{{item.url}}" class="promo-image" mode="widthFix"></image>
+      </view>
+    </view>
+  </scroll-view>
+</view>

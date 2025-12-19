@@ -1,0 +1,60 @@
+<!--pages/faq/faq.wxml - 常见问题-->
+<view class="faq-page">
+  <!-- 分类导航 -->
+  <view class="category-nav">
+    <scroll-view class="category-scroll" scroll-x="{{true}}" scroll-with-animation="{{true}}">
+      <view class="category-list">
+        <view 
+          class="category-item {{activeCategory === item.id ? 'active' : ''}}" 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          bindtap="switchCategory"
+          data-id="{{item.id}}">
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 问题列表 -->
+  <view class="questions-container">
+    <view class="questions-list">
+      <view 
+        class="question-item" 
+        wx:for="{{categories[activeCategory].questions}}" 
+        wx:key="question"
+        wx:for-index="index"
+        bindtap="toggleQuestion"
+        data-index="{{index}}">
+        
+        <!-- 问题标题 -->
+        <view class="question-header">
+          <view class="question-number">Q{{index + 1}}</view>
+          <text class="question-text">{{item.question}}</text>
+          <view class="question-arrow {{expandedIndex === index ? 'expanded' : ''}}">
+            <text class="arrow-icon">▼</text>
+          </view>
+        </view>
+
+        <!-- 答案区域 -->
+        <view class="answer-wrapper {{expandedIndex === index ? 'show' : ''}}">
+          <view class="answer-content">
+            <view class="answer-label">A:</view>
+            <text class="answer-text">{{item.answer}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 没有找到答案提示 -->
+    <view class="help-section">
+      <view class="help-card">
+        <text class="help-title">没有找到您想要的答案？</text>
+        <text class="help-subtitle">联系我们的客服团队获取帮助</text>
+        <view class="help-btn" bindtap="contactService">
+          <text class="help-btn-text">联系客服</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
